@@ -1,0 +1,93 @@
+{% extends "quiz/base.html" %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 800px;">
+    
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">🛠️ 맞춤형 시험 설정</h2>
+        <p class="text-muted">원하는 폴더와 모드를 선택해 나만의 시험지를 만드세요.</p>
+    </div>
+
+    <form method="POST" action="{% url 'quiz:exam_setup' %}">
+        {% csrf_token %}
+
+        <div class="card mb-4 p-3 shadow-sm border-0">
+            <h5 class="fw-bold mb-3">시험 모드 선택</h5>
+            <div class="btn-group w-100" role="group">
+                
+                <input type="radio" class="btn-check" name="mode" id="mode_study" value="study" checked>
+                <label class="btn btn-outline-primary" for="mode_study">
+                    📚 전체 풀기<br><small>(선택 범위 모든 문제)</small>
+                </label>
+
+                <input type="radio" class="btn-check" name="mode" id="mode_weakness" value="weakness">
+                <label class="btn btn-outline-danger" for="mode_weakness">
+                    🔥 오답 집중<br><small>(틀린 문제만)</small>
+                </label>
+
+                <input type="radio" class="btn-check" name="mode" id="mode_review" value="review">
+                <label class="btn btn-outline-success" for="mode_review">
+                    ⏰ SRS 복습<br><small>(시간 된 문제만)</small>
+                </label>
+            </div>
+            
+            <div class="alert alert-light mt-3 text-center border-0" id="hint_box">
+                선택한 범위의 <strong>모든 문제</strong>를 랜덤으로 풉니다.
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white fw-bold">📂 범위 선택 (다중 선택 가능)</div>
+            <div class="card-body" style="max-height: 400px; overflow-y: auto;">
+                <ul class="list-unstyled">
+                    {% for category in categories %}
+                        {% include "quiz/recursive_category.html" with category=category %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100 btn-lg mt-4 shadow rounded-pill">
+            시험 시작 🚀
+        </button>
+    </form>
+</div>
+
+<script>
+    // 1. 모드 선택에 따라 설명 텍스트 변경
+    const hints = {
+        'study': "선택한 범위의 <strong>모든 문제</strong>를 랜덤으로 풉니다.",
+        'weakness': "선택한 범위 내에서 <strong class='text-danger'>Streak 3 미만(미숙지)</strong>인 문제만 골라냅니다.",
+        'review': "선택한 범위 내에서 <strong class='text-success'>망각 곡선 주기(1시간, 1일...)</strong>에 도달한 문제만 나옵니다."
+    };
+    
+    const radios = document.querySelectorAll('input[name="mode"]');
+    const hintBox = document.getElementById('hint_box');
+
+    radios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            hintBox.innerHTML = hints[e.target.value];
+        });
+    });
+
+    // 2. 폴더 체크 시 하위 항목 자동 선택 기능 (편의성)
+    const folderChecks = document.querySelectorAll('.folder-check');
+
+    folderChecks.forEach(check => {
+        check.addEventListener('change', function() {
+            // 이 폴더(li) 바로 아래에 있는 ul(자식 리스트) 찾기
+            const parentLi = this.closest('li');
+            const childUl = parentLi.querySelector('ul');
+
+            if (childUl) {
+                const childrenChecks = childUl.querySelectorAll('input[type="checkbox"]');
+                childrenChecks.forEach(child => {
+                    child.checked = this.checked;
+                    // 자식의 자식까지 연쇄 반응
+                    child.dispatchEvent(new Event('change'));
+                });
+            }
+        });
+    });
+</script>
+{% endblock %}

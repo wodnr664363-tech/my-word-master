@@ -1,0 +1,3418 @@
+[
+{
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$xwHVN9pnFRPJNDvtb9gVDv$tKEez2IDHlzkXx2Ga63je1uKUsZwztUitV1bRtPfhmA=",
+        "last_login": "2026-01-01T15:06:42.457Z",
+        "is_superuser": true,
+        "username": "wodnr6643",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2026-01-01T15:06:14.338Z",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+        "password": "pbkdf2_sha256$1200000$3BqSugpTfEOK4yEG3At6dN$2wPWRn8Y94WbCQCL4Cb390wnmYcD/Mzb7Oo0SOk6H7Q=",
+        "last_login": "2026-01-02T14:39:09.387Z",
+        "is_superuser": false,
+        "username": "1234",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-01-02T14:34:05.839Z",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "004dlun983f08yoomkdojfnmluoi2t0w",
+    "fields": {
+        "session_data": "e30:1vbgEA:6h8BWwja_gachQdUVXV3jHk6P9Id9_EwOJY5rfCg-6Q",
+        "expire_date": "2026-01-16T14:34:06.324Z"
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "dqfoxah9xdb3r74v6ldtcu4snjb5ma6i",
+    "fields": {
+        "session_data": ".eJxVjMsKg0AMAP8l57KY3aQuHnvvN0iyidW2KPg4Sf-9CB7a68wwO7SyrX27LT63g0EDCJdfplJePh7CnjI-plCmcZ0HDUcSTruE-2T-vp3t36CXpYcGtCNNpDlaToSR0ak2JamoMAuySs6xSkhGpXCN6BV7x-nqFlGY4fMF0qo3UA:1vbKGA:HRpVCG_8UkL6MOLvRwcBjKXnP5Ymr8NGssj0_o-9H70",
+        "expire_date": "2026-01-15T15:06:42.460Z"
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "dug4m5c56l0vvvo3199lm712blv2d6f0",
+    "fields": {
+        "session_data": ".eJxVjMsOwiAQAP9lz4YAhXbbo3e_gSzsIlUDSR8n47-bJj3odWYybwi0byXsqyxhZpjAwuWXRUpPqYfgB9V7U6nVbZmjOhJ12lXdGsvrerZ_g0JrgQm0GIx6kD5Zk71Br73EgbPRyQ9o2TmNRCOJY51tl5FGNtx3hOycRw-fL9khN58:1vbgJ3:wdMWGgEAsq4L7AxRHMOfGTx7gwDf99J0OGMH1kq86aw",
+        "expire_date": "2026-01-16T14:39:09.390Z"
+    }
+},
+{
+    "model": "quiz.category",
+    "pk": 1,
+    "fields": {
+        "name": "124",
+        "parent": null,
+        "user": 1
+    }
+},
+{
+    "model": "quiz.category",
+    "pk": 2,
+    "fields": {
+        "name": "1234",
+        "parent": null,
+        "user": 2
+    }
+},
+{
+    "model": "quiz.category",
+    "pk": 3,
+    "fields": {
+        "name": "124",
+        "parent": 2,
+        "user": 2
+    }
+},
+{
+    "model": "quiz.category",
+    "pk": 4,
+    "fields": {
+        "name": "회화",
+        "parent": null,
+        "user": 2
+    }
+},
+{
+    "model": "quiz.wordbook",
+    "pk": 1,
+    "fields": {
+        "category": 1,
+        "user": 1,
+        "title": "test_data",
+        "created_at": "2026-01-01T15:07:07.764Z"
+    }
+},
+{
+    "model": "quiz.wordbook",
+    "pk": 2,
+    "fields": {
+        "category": 2,
+        "user": 2,
+        "title": "test_data",
+        "created_at": "2026-01-02T14:39:27.047Z"
+    }
+},
+{
+    "model": "quiz.wordbook",
+    "pk": 3,
+    "fields": {
+        "category": 3,
+        "user": 2,
+        "title": "1",
+        "created_at": "2026-01-02T15:32:34.683Z"
+    }
+},
+{
+    "model": "quiz.wordbook",
+    "pk": 4,
+    "fields": {
+        "category": 4,
+        "user": 2,
+        "title": "1",
+        "created_at": "2026-01-02T15:33:00.771Z"
+    }
+},
+{
+    "model": "quiz.wordbook",
+    "pk": 5,
+    "fields": {
+        "category": 4,
+        "user": 2,
+        "title": "2",
+        "created_at": "2026-01-02T15:33:06.547Z"
+    }
+},
+{
+    "model": "quiz.wordbook",
+    "pk": 6,
+    "fields": {
+        "category": 2,
+        "user": 2,
+        "title": "day3",
+        "created_at": "2026-01-02T16:10:34.597Z"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 1,
+    "fields": {
+        "wordbook": 1,
+        "question_text": "Apple",
+        "answer_text": "사과",
+        "additional_info": "예문: I like an apple.",
+        "option1": "사과",
+        "option2": "수박",
+        "option3": "딸기",
+        "option4": "포도",
+        "answer": 1,
+        "explanation": "뜻: 사과"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 2,
+    "fields": {
+        "wordbook": 1,
+        "question_text": "nan",
+        "answer_text": "nan",
+        "additional_info": "",
+        "option1": "수박",
+        "option2": "사과",
+        "option3": "nan",
+        "option4": "딸기",
+        "answer": 3,
+        "explanation": "뜻: nan"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 3,
+    "fields": {
+        "wordbook": 1,
+        "question_text": "nan",
+        "answer_text": "nan",
+        "additional_info": "반의어: 없음",
+        "option1": "딸기",
+        "option2": "포도",
+        "option3": "사과",
+        "option4": "nan",
+        "answer": 4,
+        "explanation": "뜻: nan"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 4,
+    "fields": {
+        "wordbook": 1,
+        "question_text": "Watermelon",
+        "answer_text": "수박",
+        "additional_info": "여름 과일입니다.",
+        "option1": "포도",
+        "option2": "딸기",
+        "option3": "사과",
+        "option4": "수박",
+        "answer": 4,
+        "explanation": "뜻: 수박"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 5,
+    "fields": {
+        "wordbook": 1,
+        "question_text": "Grape",
+        "answer_text": "포도",
+        "additional_info": "(비워둠)",
+        "option1": "사과",
+        "option2": "딸기",
+        "option3": "수박",
+        "option4": "포도",
+        "answer": 4,
+        "explanation": "뜻: 포도"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 6,
+    "fields": {
+        "wordbook": 1,
+        "question_text": "Strawberry",
+        "answer_text": "딸기",
+        "additional_info": "(비워둠)",
+        "option1": "수박",
+        "option2": "딸기",
+        "option3": "포도",
+        "option4": "사과",
+        "answer": 2,
+        "explanation": "뜻: 딸기"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 7,
+    "fields": {
+        "wordbook": 2,
+        "question_text": "Apple",
+        "answer_text": "사과",
+        "additional_info": "예문: I like an apple.",
+        "option1": "딸기",
+        "option2": "사과",
+        "option3": "수박",
+        "option4": "포도",
+        "answer": 2,
+        "explanation": "뜻: 사과"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 8,
+    "fields": {
+        "wordbook": 2,
+        "question_text": "nan",
+        "answer_text": "nan",
+        "additional_info": "",
+        "option1": "사과",
+        "option2": "nan",
+        "option3": "딸기",
+        "option4": "포도",
+        "answer": 2,
+        "explanation": "뜻: nan"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 9,
+    "fields": {
+        "wordbook": 2,
+        "question_text": "nan",
+        "answer_text": "nan",
+        "additional_info": "반의어: 없음",
+        "option1": "수박",
+        "option2": "포도",
+        "option3": "nan",
+        "option4": "사과",
+        "answer": 3,
+        "explanation": "뜻: nan"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 10,
+    "fields": {
+        "wordbook": 2,
+        "question_text": "Watermelon",
+        "answer_text": "수박",
+        "additional_info": "여름 과일입니다.",
+        "option1": "포도",
+        "option2": "딸기",
+        "option3": "수박",
+        "option4": "사과",
+        "answer": 3,
+        "explanation": "뜻: 수박"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 11,
+    "fields": {
+        "wordbook": 2,
+        "question_text": "Grape",
+        "answer_text": "포도",
+        "additional_info": "(비워둠)",
+        "option1": "사과",
+        "option2": "수박",
+        "option3": "딸기",
+        "option4": "포도",
+        "answer": 4,
+        "explanation": "뜻: 포도"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 12,
+    "fields": {
+        "wordbook": 2,
+        "question_text": "Strawberry",
+        "answer_text": "딸기",
+        "additional_info": "(비워둠)",
+        "option1": "수박",
+        "option2": "포도",
+        "option3": "딸기",
+        "option4": "사과",
+        "answer": 3,
+        "explanation": "뜻: 딸기"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 13,
+    "fields": {
+        "wordbook": 3,
+        "question_text": "Apple",
+        "answer_text": "사과",
+        "additional_info": "예문: I like an apple.",
+        "option1": "사과",
+        "option2": "수박",
+        "option3": "포도",
+        "option4": "딸기",
+        "answer": 1,
+        "explanation": "뜻: 사과"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 14,
+    "fields": {
+        "wordbook": 3,
+        "question_text": "nan",
+        "answer_text": "nan",
+        "additional_info": "",
+        "option1": "포도",
+        "option2": "딸기",
+        "option3": "사과",
+        "option4": "nan",
+        "answer": 4,
+        "explanation": "뜻: nan"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 15,
+    "fields": {
+        "wordbook": 3,
+        "question_text": "nan",
+        "answer_text": "nan",
+        "additional_info": "반의어: 없음",
+        "option1": "nan",
+        "option2": "포도",
+        "option3": "사과",
+        "option4": "딸기",
+        "answer": 1,
+        "explanation": "뜻: nan"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 16,
+    "fields": {
+        "wordbook": 3,
+        "question_text": "Watermelon",
+        "answer_text": "수박",
+        "additional_info": "여름 과일입니다.",
+        "option1": "포도",
+        "option2": "수박",
+        "option3": "사과",
+        "option4": "딸기",
+        "answer": 2,
+        "explanation": "뜻: 수박"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 17,
+    "fields": {
+        "wordbook": 3,
+        "question_text": "Grape",
+        "answer_text": "포도",
+        "additional_info": "(비워둠)",
+        "option1": "딸기",
+        "option2": "수박",
+        "option3": "사과",
+        "option4": "포도",
+        "answer": 4,
+        "explanation": "뜻: 포도"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 18,
+    "fields": {
+        "wordbook": 3,
+        "question_text": "Strawberry",
+        "answer_text": "딸기",
+        "additional_info": "(비워둠)",
+        "option1": "포도",
+        "option2": "수박",
+        "option3": "사과",
+        "option4": "딸기",
+        "answer": 4,
+        "explanation": "뜻: 딸기"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 19,
+    "fields": {
+        "wordbook": 4,
+        "question_text": "Apple",
+        "answer_text": "사과",
+        "additional_info": "예문: I like an apple.",
+        "option1": "딸기",
+        "option2": "포도",
+        "option3": "수박",
+        "option4": "사과",
+        "answer": 4,
+        "explanation": "뜻: 사과"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 20,
+    "fields": {
+        "wordbook": 4,
+        "question_text": "nan",
+        "answer_text": "nan",
+        "additional_info": "",
+        "option1": "수박",
+        "option2": "nan",
+        "option3": "사과",
+        "option4": "포도",
+        "answer": 2,
+        "explanation": "뜻: nan"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 21,
+    "fields": {
+        "wordbook": 4,
+        "question_text": "nan",
+        "answer_text": "nan",
+        "additional_info": "반의어: 없음",
+        "option1": "사과",
+        "option2": "수박",
+        "option3": "딸기",
+        "option4": "nan",
+        "answer": 4,
+        "explanation": "뜻: nan"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 22,
+    "fields": {
+        "wordbook": 4,
+        "question_text": "Watermelon",
+        "answer_text": "수박",
+        "additional_info": "여름 과일입니다.",
+        "option1": "포도",
+        "option2": "수박",
+        "option3": "사과",
+        "option4": "딸기",
+        "answer": 2,
+        "explanation": "뜻: 수박"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 23,
+    "fields": {
+        "wordbook": 4,
+        "question_text": "Grape",
+        "answer_text": "포도",
+        "additional_info": "(비워둠)",
+        "option1": "포도",
+        "option2": "사과",
+        "option3": "수박",
+        "option4": "딸기",
+        "answer": 1,
+        "explanation": "뜻: 포도"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 24,
+    "fields": {
+        "wordbook": 4,
+        "question_text": "Strawberry",
+        "answer_text": "딸기",
+        "additional_info": "(비워둠)",
+        "option1": "사과",
+        "option2": "포도",
+        "option3": "수박",
+        "option4": "딸기",
+        "answer": 4,
+        "explanation": "뜻: 딸기"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 25,
+    "fields": {
+        "wordbook": 5,
+        "question_text": "Apple",
+        "answer_text": "사과",
+        "additional_info": "예문: I like an apple.",
+        "option1": "사과",
+        "option2": "수박",
+        "option3": "포도",
+        "option4": "딸기",
+        "answer": 1,
+        "explanation": "뜻: 사과"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 26,
+    "fields": {
+        "wordbook": 5,
+        "question_text": "nan",
+        "answer_text": "nan",
+        "additional_info": "",
+        "option1": "포도",
+        "option2": "수박",
+        "option3": "nan",
+        "option4": "딸기",
+        "answer": 3,
+        "explanation": "뜻: nan"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 27,
+    "fields": {
+        "wordbook": 5,
+        "question_text": "nan",
+        "answer_text": "nan",
+        "additional_info": "반의어: 없음",
+        "option1": "포도",
+        "option2": "사과",
+        "option3": "수박",
+        "option4": "nan",
+        "answer": 4,
+        "explanation": "뜻: nan"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 28,
+    "fields": {
+        "wordbook": 5,
+        "question_text": "Watermelon",
+        "answer_text": "수박",
+        "additional_info": "여름 과일입니다.",
+        "option1": "수박",
+        "option2": "딸기",
+        "option3": "포도",
+        "option4": "사과",
+        "answer": 1,
+        "explanation": "뜻: 수박"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 29,
+    "fields": {
+        "wordbook": 5,
+        "question_text": "Grape",
+        "answer_text": "포도",
+        "additional_info": "(비워둠)",
+        "option1": "딸기",
+        "option2": "포도",
+        "option3": "수박",
+        "option4": "사과",
+        "answer": 2,
+        "explanation": "뜻: 포도"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 30,
+    "fields": {
+        "wordbook": 5,
+        "question_text": "Strawberry",
+        "answer_text": "딸기",
+        "additional_info": "(비워둠)",
+        "option1": "사과",
+        "option2": "수박",
+        "option3": "딸기",
+        "option4": "포도",
+        "answer": 3,
+        "explanation": "뜻: 딸기"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 31,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "responsible [a] 기출표현 - Who is responsible for filing the invoices? - The executive secretary.",
+        "answer_text": "담당하는, 책임이 있는",
+        "additional_info": "",
+        "option1": "a. 공식적인, 격식을 갖춘",
+        "option2": "v. 반납[반품]하다, 돌아오다 n. 반납, 복귀, 수익",
+        "option3": "담당하는, 책임이 있는",
+        "option4": "v. 비용이 들다 n. 비용",
+        "answer": 3,
+        "explanation": "뜻: 담당하는, 책임이 있는"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 32,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "available [a] 기출표현 - Is technical support available twenty-four hours a day? - Yes, through our Web site. - no longer available - What time are you available?",
+        "answer_text": "이용 가능한, 시간이 되는",
+        "additional_info": "",
+        "option1": "v. 빌리다",
+        "option2": "v. 교정보다",
+        "option3": "이용 가능한, 시간이 되는",
+        "option4": "n. 용품, 비품, 공급 v. 공급하다",
+        "answer": 3,
+        "explanation": "뜻: 이용 가능한, 시간이 되는"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 33,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "utility [n] 기출표현 - Our utility bill is a lot higher this month, isn't it? - The company raised its rates. - utility company - utilities included - no utilities included",
+        "answer_text": "n. 공공시설, 공공요금",
+        "additional_info": "",
+        "option1": "n. 기록 v. 녹화하다, 기록하다",
+        "option2": "v. 제공하다, 제안하다 n. 제안, 제공, 할인",
+        "option3": "n. 인터뷰, 면접 v. 인터뷰하다",
+        "option4": "n. 공공시설, 공공요금",
+        "answer": 4,
+        "explanation": "뜻: n. 공공시설, 공공요금"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 34,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "repair [v, n] 기출표현 - The tailor repaired the hole in my coat sleeve. - Oh, how much did it cost? - closed for repairs - repair person",
+        "answer_text": "v. 수리하다, 고치다 n. 수리",
+        "additional_info": "",
+        "option1": "v. 제출하다",
+        "option2": "n. 고지서, 청구서 v. 청구하다",
+        "option3": "phr. ~에 달려 있다, ~에 의존하다",
+        "option4": "v. 수리하다, 고치다 n. 수리",
+        "answer": 4,
+        "explanation": "뜻: v. 수리하다, 고치다 n. 수리"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 35,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "offer [v, n] 기출표현 - We're offering a special discount on this model. - When does the offer expire? - job offer - promotional offer",
+        "answer_text": "v. 제공하다, 제안하다 n. 제안, 제공, 할인",
+        "additional_info": "",
+        "option1": "phr. ~에 달려 있다, ~에 의존하다",
+        "option2": "v. 선호하다, 더 좋아하다",
+        "option3": "n. 고지서, 청구서 v. 청구하다",
+        "option4": "v. 제공하다, 제안하다 n. 제안, 제공, 할인",
+        "answer": 4,
+        "explanation": "뜻: v. 제공하다, 제안하다 n. 제안, 제공, 할인"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 36,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "status [n] 기출표현 - What's the status of the recording contract? - I'm still waiting to hear. - delivery status - status of the order",
+        "answer_text": "n. 상태, 상황, 지위",
+        "additional_info": "",
+        "option1": "v. 수리하다, 고치다 n. 수리",
+        "option2": "n. 상태, 상황, 지위",
+        "option3": "v. 꺼리다 n. 마음, 정신",
+        "option4": "v. 퇴직하다, 그만두다",
+        "answer": 2,
+        "explanation": "뜻: n. 상태, 상황, 지위"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 37,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "record [n, v] 기출표현 - Have you signed up to access your medical records online? - It's not a requirement, is it?",
+        "answer_text": "n. 기록 v. 녹화하다, 기록하다",
+        "additional_info": "",
+        "option1": "n. 마감일, 최종 기한",
+        "option2": "n. 기록 v. 녹화하다, 기록하다",
+        "option3": "v. 주문하다 n. 주문, 순서",
+        "option4": "n. 계약(서), 합의",
+        "answer": 2,
+        "explanation": "뜻: n. 기록 v. 녹화하다, 기록하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 38,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "leave [v, n] 기출표현 - Why does the shuttle bus leave so early? - To avoid the heavy traffic. - leave a message - about to leave - sick leave",
+        "answer_text": "v. 출발하다, 나가다, 맡기다 n. 휴가",
+        "additional_info": "",
+        "option1": "v. 출발하다, 나가다, 맡기다 n. 휴가",
+        "option2": "n. 맨 아래",
+        "option3": "n. 인터뷰, 면접 v. 인터뷰하다",
+        "option4": "phr. 알아내다, 파악하다",
+        "answer": 1,
+        "explanation": "뜻: v. 출발하다, 나가다, 맡기다 n. 휴가"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 39,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "session [n] 기출표현 - You're going to the morning training session today, aren't you? - It's mandatory, isn't it? - orientation session - conference session",
+        "answer_text": "n. 세션, 회기, 기간",
+        "additional_info": "",
+        "option1": "이용 가능한, 시간이 되는",
+        "option2": "phr. 알아내다, 파악하다",
+        "option3": "v. 검토하다 n. 비평, 검토, 평론",
+        "option4": "n. 세션, 회기, 기간",
+        "answer": 4,
+        "explanation": "뜻: n. 세션, 회기, 기간"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 40,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "organize [v] 기출표현 - Several of us are trying to organize a book club. - Can anyone join it?",
+        "answer_text": "v. 준비[조직]하다, 정리하다",
+        "additional_info": "",
+        "option1": "v. 출발하다, 나가다, 맡기다 n. 휴가",
+        "option2": "v. 반납[반품]하다, 돌아오다 n. 반납, 복귀, 수익",
+        "option3": "phr. ~에 달려 있다, ~에 의존하다",
+        "option4": "v. 준비[조직]하다, 정리하다",
+        "answer": 4,
+        "explanation": "뜻: v. 준비[조직]하다, 정리하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 41,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "revise [v] 기출표현 - Can you shorten this letter so it fits on one page? - OK, I'll revise it within the hour. - revised contract - make a revision",
+        "answer_text": "v. 수정하다, 개정하다",
+        "additional_info": "",
+        "option1": "n. 기록 v. 녹화하다, 기록하다",
+        "option2": "v. 수정하다, 개정하다",
+        "option3": "n. 협상",
+        "option4": "n. 문서, 서류 v. 기록하다",
+        "answer": 2,
+        "explanation": "뜻: v. 수정하다, 개정하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 42,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "join [v] 기출표현 - You really should join that new fitness club. - Yes, I'd like to get more exercise.",
+        "answer_text": "v. 합류하다, 가입[등록]하다",
+        "additional_info": "",
+        "option1": "v. 합류하다, 가입[등록]하다",
+        "option2": "v. 수정하다, 개정하다",
+        "option3": "n. 연회, 만찬",
+        "option4": "담당하는, 책임이 있는",
+        "answer": 1,
+        "explanation": "뜻: v. 합류하다, 가입[등록]하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 43,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "borrow [v] 기출표현 - Can I borrow a sweater? - I can turn up the heat.",
+        "answer_text": "v. 빌리다",
+        "additional_info": "",
+        "option1": "v. 빌리다",
+        "option2": "이용 가능한, 시간이 되는",
+        "option3": "n. (완성본이 아닌) 원고, 초안",
+        "option4": "v. 꺼리다 n. 마음, 정신",
+        "answer": 1,
+        "explanation": "뜻: v. 빌리다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 44,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "charge [n, v] 기출표현 - Who's in charge of stocking the supply closet? - Oh, we take turns. - no extra charge - charge cancellation fees - charge the battery",
+        "answer_text": "n. 책임, 담당, 요금 v. 청구[부과]하다, 충전하다",
+        "additional_info": "",
+        "option1": "v. 승인하다, 찬성하다",
+        "option2": "n. 책임, 담당, 요금 v. 청구[부과]하다, 충전하다",
+        "option3": "n. 상태, 상황, 지위",
+        "option4": "a. 공식적인, 격식을 갖춘",
+        "answer": 2,
+        "explanation": "뜻: n. 책임, 담당, 요금 v. 청구[부과]하다, 충전하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 45,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "interview [n, v] 기출표현 - When will you hear back about your interview? - In a week or so.",
+        "answer_text": "n. 인터뷰, 면접 v. 인터뷰하다",
+        "additional_info": "",
+        "option1": "v. 출발하다, 나가다, 맡기다 n. 휴가",
+        "option2": "n. (완성본이 아닌) 원고, 초안",
+        "option3": "n. 인터뷰, 면접 v. 인터뷰하다",
+        "option4": "phr. 가다, 참석하다",
+        "answer": 3,
+        "explanation": "뜻: n. 인터뷰, 면접 v. 인터뷰하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 46,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "bottom [n] 기출표현 - Where should I sign this form? - At the bottom of page seven. - bottom drawer - bottom cabinet",
+        "answer_text": "n. 맨 아래",
+        "additional_info": "",
+        "option1": "v. 승인하다, 찬성하다",
+        "option2": "n. 책임, 담당, 요금 v. 청구[부과]하다, 충전하다",
+        "option3": "n. 맨 아래",
+        "option4": "n. 문서, 서류 v. 기록하다",
+        "answer": 3,
+        "explanation": "뜻: n. 맨 아래"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 47,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "prefer [v] 기출표현 - Do you prefer the window or aisle seat? - Either is fine with me. - prefer not to - Whichever you prefer.",
+        "answer_text": "v. 선호하다, 더 좋아하다",
+        "additional_info": "",
+        "option1": "n. 마감일, 최종 기한",
+        "option2": "n. 예상, 추정, 영상",
+        "option3": "v. 선호하다, 더 좋아하다",
+        "option4": "n. 인터뷰, 면접 v. 인터뷰하다",
+        "answer": 3,
+        "explanation": "뜻: v. 선호하다, 더 좋아하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 48,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "approve [v] 기출표현 - Has your boss approved your transfer yet? - I just put in the request. - approve the budget estimate - manager approval",
+        "answer_text": "v. 승인하다, 찬성하다",
+        "additional_info": "",
+        "option1": "n. 마감일, 최종 기한",
+        "option2": "n. 맨 아래",
+        "option3": "v. 제출하다",
+        "option4": "v. 승인하다, 찬성하다",
+        "answer": 4,
+        "explanation": "뜻: v. 승인하다, 찬성하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 49,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "document [n, v] 기출표현 - Why am I getting two copies of this document? - Because you need one for your files.",
+        "answer_text": "n. 문서, 서류 v. 기록하다",
+        "additional_info": "",
+        "option1": "n. 문서, 서류 v. 기록하다",
+        "option2": "phr. 가다, 참석하다",
+        "option3": "v. 수리하다, 고치다 n. 수리",
+        "option4": "phr. 알아내다, 파악하다",
+        "answer": 1,
+        "explanation": "뜻: n. 문서, 서류 v. 기록하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 50,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "order [v, n] 기출표현 - Shouldn't we order some more photocopier paper? - Yes, we're running out. - take an order - place an order - in alphabetical order",
+        "answer_text": "v. 주문하다 n. 주문, 순서",
+        "additional_info": "",
+        "option1": "n. 동료",
+        "option2": "v. 빌리다",
+        "option3": "v. 주문하다 n. 주문, 순서",
+        "option4": "n. 고지서, 청구서 v. 청구하다",
+        "answer": 3,
+        "explanation": "뜻: v. 주문하다 n. 주문, 순서"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 51,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "projection [n] 기출표현 - Have you reviewed Ms. Chen's sales projections or should I go over them? - No, I'll look at them later. - projection screen",
+        "answer_text": "n. 예상, 추정, 영상",
+        "additional_info": "",
+        "option1": "v. 퇴직하다, 그만두다",
+        "option2": "이용 가능한, 시간이 되는",
+        "option3": "v. 빌리다",
+        "option4": "n. 예상, 추정, 영상",
+        "answer": 4,
+        "explanation": "뜻: n. 예상, 추정, 영상"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 52,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "contact [v, n] 기출표현 - Did you contact a mechanic? - Yes, someone's coming tomorrow. - contact information - make some contacts",
+        "answer_text": "v. 연락하다 n. 연락(책), 연줄",
+        "additional_info": "",
+        "option1": "v. 연락하다 n. 연락(책), 연줄",
+        "option2": "phr. 가다, 참석하다",
+        "option3": "v. 출발하다, 나가다, 맡기다 n. 휴가",
+        "option4": "n. (광고용) 전단",
+        "answer": 1,
+        "explanation": "뜻: v. 연락하다 n. 연락(책), 연줄"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 53,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "bill [n, v] 기출표현 - You gave the customers the bill, didn't you? - Hasn't the payment arrived yet? - billing information - billing records - billing form - billing department",
+        "answer_text": "n. 고지서, 청구서 v. 청구하다",
+        "additional_info": "",
+        "option1": "phr. ~에 도착하다",
+        "option2": "n. 인터뷰, 면접 v. 인터뷰하다",
+        "option3": "v. 빌리다",
+        "option4": "n. 고지서, 청구서 v. 청구하다",
+        "answer": 4,
+        "explanation": "뜻: n. 고지서, 청구서 v. 청구하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 54,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "colleague [n] 기출표현 - Who will be going to the exposition this year? - Several of our colleagues.",
+        "answer_text": "n. 동료",
+        "additional_info": "",
+        "option1": "n. 연회, 만찬",
+        "option2": "v. 출발하다, 나가다, 맡기다 n. 휴가",
+        "option3": "n. 맨 아래",
+        "option4": "n. 동료",
+        "answer": 4,
+        "explanation": "뜻: n. 동료"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 55,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "review [v, n] 기출표현 - Did you submit the expense reports? - There's a lot of data to review. - product reviews - customer reviews - under review - performance reviews",
+        "answer_text": "v. 검토하다 n. 비평, 검토, 평론",
+        "additional_info": "",
+        "option1": "v. 합류하다, 가입[등록]하다",
+        "option2": "v. 검토하다 n. 비평, 검토, 평론",
+        "option3": "v. 꺼리다 n. 마음, 정신",
+        "option4": "v. 교정보다",
+        "answer": 2,
+        "explanation": "뜻: v. 검토하다 n. 비평, 검토, 평론"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 56,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "cost [v, n] 기출표현 - How much does it cost to rent this retail space? - The fee is 200 dollars. - labor costs - maintenance cost",
+        "answer_text": "v. 비용이 들다 n. 비용",
+        "additional_info": "",
+        "option1": "n. 협상",
+        "option2": "v. 비용이 들다 n. 비용",
+        "option3": "v. 반납[반품]하다, 돌아오다 n. 반납, 복귀, 수익",
+        "option4": "v. 수정하다, 개정하다",
+        "answer": 2,
+        "explanation": "뜻: v. 비용이 들다 n. 비용"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 57,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "make it [phr] 기출표현 - Do you want to go to the reception together? - Sorry, I can't make it. - make it on time",
+        "answer_text": "phr. 가다, 참석하다",
+        "additional_info": "",
+        "option1": "phr. ~에 도착하다",
+        "option2": "v. 비용이 들다 n. 비용",
+        "option3": "phr. 가다, 참석하다",
+        "option4": "v. 제공하다, 제안하다 n. 제안, 제공, 할인",
+        "answer": 3,
+        "explanation": "뜻: phr. 가다, 참석하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 58,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "proofread [v] 기출표현 - You already proofread those rental agreements, didn't you? - Yes, and they looked fine.",
+        "answer_text": "v. 교정하다",
+        "additional_info": "",
+        "option1": "v. 검토하다 n. 비평, 검토, 평론",
+        "option2": "v. 제출하다",
+        "option3": "n. 책임, 담당, 요금 v. 청구[부과]하다, 충전하다",
+        "option4": "v. 교정하다",
+        "answer": 4,
+        "explanation": "뜻: v. 교정하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 59,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "committee [n] 기출표현 - Who's chairing the committee? - The marketing director. - hiring committee - fund-raising committee - committee chairperson",
+        "answer_text": "n. 위원회",
+        "additional_info": "",
+        "option1": "n. 위원회",
+        "option2": "v. 주문하다 n. 주문, 순서",
+        "option3": "phr. ~에 달려 있다, ~에 의존하다",
+        "option4": "n. (완성본이 아닌) 원고, 초안",
+        "answer": 1,
+        "explanation": "뜻: n. 위원회"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 60,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "retire [v] 기출표현 - Why is the company planning to hire a new receptionist? - Because Carlos is retiring soon. - retirement party - retirement celebration",
+        "answer_text": "v. 퇴직하다, 그만두다",
+        "additional_info": "",
+        "option1": "n. 구독(료)",
+        "option2": "phr. 인계받다, 이어받다",
+        "option3": "v. 미루다, 지연시키다 n. 지연",
+        "option4": "v. 퇴직하다, 그만두다",
+        "answer": 4,
+        "explanation": "뜻: v. 퇴직하다, 그만두다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 61,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "flyer [n] 기출표현 - How long will the outdoor festival last? - Let's check the flyer.",
+        "answer_text": "n. (광고용) 전단",
+        "additional_info": "",
+        "option1": "n. 예상, 추정, 영상",
+        "option2": "v. 준비[조직]하다, 정리하다",
+        "option3": "v. 합류하다, 가입[등록]하다",
+        "option4": "n. (광고용) 전단",
+        "answer": 4,
+        "explanation": "뜻: n. (광고용) 전단"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 62,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "deadline [n] 기출표현 - How can we meet the project deadline? - We'll have to work extra hours. - tight deadline - extend the deadline - miss the deadline",
+        "answer_text": "n. 마감일, 최종 기한",
+        "additional_info": "",
+        "option1": "n. 마감일, 최종 기한",
+        "option2": "v. 주문하다 n. 주문, 순서",
+        "option3": "n. 발표, 프레젠테이션",
+        "option4": "v. 비용이 들다 n. 비용",
+        "answer": 1,
+        "explanation": "뜻: n. 마감일, 최종 기한"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 63,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "ship [v] 기출표현 - Wasn't the office furniture shipped last month? - The delivery's been delayed. - shipping charge - expedited shipping - express shipping",
+        "answer_text": "v. 보내다, 발송하다",
+        "additional_info": "",
+        "option1": "v. 출발하다, 나가다, 맡기다 n. 휴가",
+        "option2": "n. 구독(료)",
+        "option3": "n. 맨 아래",
+        "option4": "v. 보내다, 발송하다",
+        "answer": 4,
+        "explanation": "뜻: v. 보내다, 발송하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 64,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "take over [phr] 기출표현 - Who edits the company newsletter now? - Bill Sharma took over that job.",
+        "answer_text": "phr. 인계받다, 이어받다",
+        "additional_info": "",
+        "option1": "n. 예상, 추정, 영상",
+        "option2": "n. 책임, 담당, 요금 v. 청구[부과]하다, 충전하다",
+        "option3": "v. 선호하다, 더 좋아하다",
+        "option4": "phr. 인계받다, 이어받다",
+        "answer": 4,
+        "explanation": "뜻: phr. 인계받다, 이어받다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 65,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "get to [phr] 기출표현 - I don't know how to get to the convention center from the airport? - Satoshi's printing out the directions. - get to work - How do I get to ~?",
+        "answer_text": "phr. ~에 도착하다",
+        "additional_info": "",
+        "option1": "n. 위원회",
+        "option2": "v. 퇴직하다, 그만두다",
+        "option3": "phr. ~에 도착하다",
+        "option4": "v. 합류하다, 가입[등록]하다",
+        "answer": 3,
+        "explanation": "뜻: phr. ~에 도착하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 66,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "return [v, n] 기출표현 - What's your store's return policy? - Merchandise can be returned within 90 days. - return a call - return ticket",
+        "answer_text": "v. 반납[반품]하다, 돌아오다 n. 반납, 복귀, 수익",
+        "additional_info": "",
+        "option1": "n. 발표, 프레젠테이션",
+        "option2": "v. 합류하다, 가입[등록]하다",
+        "option3": "v. 반납[반품]하다, 돌아오다 n. 반납, 복귀, 수익",
+        "option4": "n. 공공시설, 공공요금",
+        "answer": 3,
+        "explanation": "뜻: v. 반납[반품]하다, 돌아오다 n. 반납, 복귀, 수익"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 67,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "draft [n] 기출표현 - Should I submit my first draft, or only the final version? - Send what you have now.",
+        "answer_text": "n. (완성본이 아닌) 원고, 초안",
+        "additional_info": "",
+        "option1": "v. 검토하다 n. 비평, 검토, 평론",
+        "option2": "v. 교정보다",
+        "option3": "v. 수리하다, 고치다 n. 수리",
+        "option4": "n. (완성본이 아닌) 원고, 초안",
+        "answer": 4,
+        "explanation": "뜻: n. (완성본이 아닌) 원고, 초안"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 68,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "depend on [phr] 기출표현 - Should I start working on the Danielson project now? - It depends on your other deadlines. - depend on the nature of the problem - depend on the budget - depend on the weather",
+        "answer_text": "phr. ~에 달려 있다, ~에 의존하다",
+        "additional_info": "",
+        "option1": "v. 꺼리다 n. 마음, 정신",
+        "option2": "phr. ~에 달려 있다, ~에 의존하다",
+        "option3": "n. 기록 v. 녹화하다, 기록하다",
+        "option4": "phr. 가다, 참석하다",
+        "answer": 2,
+        "explanation": "뜻: phr. ~에 달려 있다, ~에 의존하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 69,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "delay [v, n] 기출표현 - Why has there been a delay in shipping these orders? - Because we ran out of packing materials. - flight delay - shipping delay - cause a delay",
+        "answer_text": "v. 미루다, 지연시키다 n. 지연",
+        "additional_info": "",
+        "option1": "n. 구독(료)",
+        "option2": "v. 주문하다 n. 주문, 순서",
+        "option3": "v. 보내다, 발송하다",
+        "option4": "v. 미루다, 지연시키다 n. 지연",
+        "answer": 4,
+        "explanation": "뜻: v. 미루다, 지연시키다 n. 지연"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 70,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "supply [n, v] 기출표현 - Where can I put these extra cleaning supplies? - In the storage room is fine. - office supply store - supply closet - supply cabinet",
+        "answer_text": "n. 용품, 비품, 공급 v. 공급하다",
+        "additional_info": "",
+        "option1": "n. 용품, 비품, 공급 v. 공급하다",
+        "option2": "담당하는, 책임이 있는",
+        "option3": "v. 빌리다",
+        "option4": "v. 비용이 들다 n. 비용",
+        "answer": 1,
+        "explanation": "뜻: n. 용품, 비품, 공급 v. 공급하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 71,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "submit [v] 기출표현 - Do you mind if I leave early today? - Has your report been submitted? - submission deadline",
+        "answer_text": "v. 제출하다",
+        "additional_info": "",
+        "option1": "v. 제출하다",
+        "option2": "phr. ~에 달려 있다, ~에 의존하다",
+        "option3": "v. 선호하다, 더 좋아하다",
+        "option4": "n. 상태, 상황, 지위",
+        "answer": 1,
+        "explanation": "뜻: v. 제출하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 72,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "negotiation [n] 기출표현 - Who's going to lead the merger negotiations? - John Sanchez is. - contract negotiations",
+        "answer_text": "n. 협상",
+        "additional_info": "",
+        "option1": "phr. 인계받다, 이어받다",
+        "option2": "n. 협상",
+        "option3": "n. 마감일, 최종 기한",
+        "option4": "v. 반납[반품]하다, 돌아오다 n. 반납, 복귀, 수익",
+        "answer": 2,
+        "explanation": "뜻: n. 협상"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 73,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "mind [v, n] 기출표현 - Would you mind setting up the product displays? - Actually, I'm on my break. - Do you mind ~? - Please keep that in mind. - Do you have anything particular in mind?",
+        "answer_text": "v. 꺼리다 n. 마음, 정신",
+        "additional_info": "",
+        "option1": "phr. 인계받다, 이어받다",
+        "option2": "v. 반납[반품]하다, 돌아오다 n. 반납, 복귀, 수익",
+        "option3": "n. 예상, 추정, 영상",
+        "option4": "v. 꺼리다 n. 마음, 정신",
+        "answer": 4,
+        "explanation": "뜻: v. 꺼리다 n. 마음, 정신"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 74,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "find out [phr] 기출표현 - Why hasn't Eric signed the invoice yet? - I'll find out.",
+        "answer_text": "phr. 알아내다, 파악하다",
+        "additional_info": "",
+        "option1": "phr. 알아내다, 파악하다",
+        "option2": "v. 선호하다, 더 좋아하다",
+        "option3": "n. 맨 아래",
+        "option4": "phr. ~에 도착하다",
+        "answer": 1,
+        "explanation": "뜻: phr. 알아내다, 파악하다"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 75,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "agreement [n] 기출표현 - Where should I sign this purchase agreement? - On the dotted line, please. - sign the agreement - reach an agreement",
+        "answer_text": "n. 계약(서), 합의",
+        "additional_info": "",
+        "option1": "n. 협상",
+        "option2": "n. 맨 아래",
+        "option3": "n. 계약(서), 합의",
+        "option4": "n. 책임, 담당, 요금 v. 청구[부과]하다, 충전하다",
+        "answer": 3,
+        "explanation": "뜻: n. 계약(서), 합의"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 76,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "formal [a] 기출표현 - Is the employee appreciation dinner going to be formal or informal? - I was told that we could dress casually.",
+        "answer_text": "a. 공식적인, 격식을 갖춘",
+        "additional_info": "",
+        "option1": "n. 문서, 서류 v. 기록하다",
+        "option2": "v. 비용이 들다 n. 비용",
+        "option3": "a. 공식적인, 격식을 갖춘",
+        "option4": "v. 준비[조직]하다, 정리하다",
+        "answer": 3,
+        "explanation": "뜻: a. 공식적인, 격식을 갖춘"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 77,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "banquet [n] 기출표현 - When can we get together to start planning the awards banquet? - Let's meet tomorrow morning.",
+        "answer_text": "n. 연회, 만찬",
+        "additional_info": "",
+        "option1": "n. 연회, 만찬",
+        "option2": "n. 상태, 상황, 지위",
+        "option3": "v. 준비[조직]하다, 정리하다",
+        "option4": "v. 교정보다",
+        "answer": 1,
+        "explanation": "뜻: n. 연회, 만찬"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 78,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "presentation [n] 기출표현 - When will the presentation materials be ready? - I have two slides left to make. - give a presentation - deliver a presentation",
+        "answer_text": "n. 발표, 프레젠테이션",
+        "additional_info": "",
+        "option1": "n. 발표, 프레젠테이션",
+        "option2": "n. (광고용) 전단",
+        "option3": "v. 빌리다",
+        "option4": "phr. 인계받다, 이어받다",
+        "answer": 1,
+        "explanation": "뜻: n. 발표, 프레젠테이션"
+    }
+},
+{
+    "model": "quiz.question",
+    "pk": 79,
+    "fields": {
+        "wordbook": 6,
+        "question_text": "subscription [n] 기출표현 - I'd like to cancel my subscription to Lakeline Times. - Do you have your account number?",
+        "answer_text": "n. 구독(료)",
+        "additional_info": "",
+        "option1": "v. 교정보다",
+        "option2": "n. 구독(료)",
+        "option3": "phr. 알아내다, 파악하다",
+        "option4": "v. 연락하다 n. 연락(책), 연줄",
+        "answer": 2,
+        "explanation": "뜻: n. 구독(료)"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 1,
+    "fields": {
+        "user": 1,
+        "question": 6,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-01T15:07:17.248Z",
+        "next_review_time": "2026-01-02T14:59:16.931Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 2,
+    "fields": {
+        "user": 1,
+        "question": 3,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-01T15:07:17.256Z",
+        "next_review_time": "2026-01-02T14:59:16.931Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 3,
+    "fields": {
+        "user": 1,
+        "question": 2,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-01T15:07:17.263Z",
+        "next_review_time": "2026-01-02T14:59:16.931Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 4,
+    "fields": {
+        "user": 1,
+        "question": 1,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-01T15:07:17.270Z",
+        "next_review_time": "2026-01-02T14:59:16.931Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 5,
+    "fields": {
+        "user": 1,
+        "question": 4,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-01T15:07:17.278Z",
+        "next_review_time": "2026-01-02T14:59:16.931Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 6,
+    "fields": {
+        "user": 1,
+        "question": 5,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-01T15:07:17.284Z",
+        "next_review_time": "2026-01-02T14:59:16.931Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 7,
+    "fields": {
+        "user": 2,
+        "question": 8,
+        "streak": 5,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T15:39:11.176Z",
+        "next_review_time": "2026-01-09T15:39:11.176Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 8,
+    "fields": {
+        "user": 2,
+        "question": 10,
+        "streak": 3,
+        "wrong_count": 2,
+        "last_reviewed": "2026-01-02T15:19:59.823Z",
+        "next_review_time": "2026-01-03T15:19:59.823Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 9,
+    "fields": {
+        "user": 2,
+        "question": 11,
+        "streak": 1,
+        "wrong_count": 3,
+        "last_reviewed": "2026-01-02T15:40:41.222Z",
+        "next_review_time": "2026-01-02T16:40:41.222Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 10,
+    "fields": {
+        "user": 2,
+        "question": 12,
+        "streak": 1,
+        "wrong_count": 4,
+        "last_reviewed": "2026-01-02T15:40:41.206Z",
+        "next_review_time": "2026-01-02T16:40:41.206Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 11,
+    "fields": {
+        "user": 2,
+        "question": 9,
+        "streak": 1,
+        "wrong_count": 3,
+        "last_reviewed": "2026-01-02T15:40:41.219Z",
+        "next_review_time": "2026-01-02T16:40:41.219Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 12,
+    "fields": {
+        "user": 2,
+        "question": 7,
+        "streak": 4,
+        "wrong_count": 2,
+        "last_reviewed": "2026-01-02T15:39:11.172Z",
+        "next_review_time": "2026-01-05T15:39:11.172Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 13,
+    "fields": {
+        "user": 2,
+        "question": 23,
+        "streak": 1,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-02T15:46:22.469Z",
+        "next_review_time": "2026-01-02T16:46:22.469Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 14,
+    "fields": {
+        "user": 2,
+        "question": 20,
+        "streak": 1,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-02T15:46:22.483Z",
+        "next_review_time": "2026-01-02T16:46:22.483Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 15,
+    "fields": {
+        "user": 2,
+        "question": 22,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T15:46:10.857Z",
+        "next_review_time": "2026-01-02T16:46:10.857Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 16,
+    "fields": {
+        "user": 2,
+        "question": 24,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T15:46:10.864Z",
+        "next_review_time": "2026-01-02T16:46:10.864Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 17,
+    "fields": {
+        "user": 2,
+        "question": 19,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T15:46:10.870Z",
+        "next_review_time": "2026-01-02T16:46:10.870Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 18,
+    "fields": {
+        "user": 2,
+        "question": 21,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T15:46:10.877Z",
+        "next_review_time": "2026-01-02T16:46:10.877Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 19,
+    "fields": {
+        "user": 2,
+        "question": 29,
+        "streak": 1,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-02T16:20:58.376Z",
+        "next_review_time": "2026-01-02T17:20:58.376Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 20,
+    "fields": {
+        "user": 2,
+        "question": 42,
+        "streak": 2,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:31:51.924Z",
+        "next_review_time": "2026-01-02T22:31:51.924Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 21,
+    "fields": {
+        "user": 2,
+        "question": 73,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.507Z",
+        "next_review_time": "2026-01-02T17:14:26.507Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 22,
+    "fields": {
+        "user": 2,
+        "question": 37,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.514Z",
+        "next_review_time": "2026-01-02T17:14:26.514Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 23,
+    "fields": {
+        "user": 2,
+        "question": 54,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.520Z",
+        "next_review_time": "2026-01-02T17:14:26.520Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 24,
+    "fields": {
+        "user": 2,
+        "question": 43,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.527Z",
+        "next_review_time": "2026-01-02T17:14:26.527Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 25,
+    "fields": {
+        "user": 2,
+        "question": 68,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-02T16:31:51.954Z",
+        "next_review_time": "2026-01-02T16:31:51.954Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 26,
+    "fields": {
+        "user": 2,
+        "question": 61,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.540Z",
+        "next_review_time": "2026-01-02T17:14:26.540Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 27,
+    "fields": {
+        "user": 2,
+        "question": 33,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.546Z",
+        "next_review_time": "2026-01-02T17:14:26.546Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 28,
+    "fields": {
+        "user": 2,
+        "question": 40,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.552Z",
+        "next_review_time": "2026-01-02T17:14:26.552Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 29,
+    "fields": {
+        "user": 2,
+        "question": 62,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.558Z",
+        "next_review_time": "2026-01-02T17:14:26.558Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 30,
+    "fields": {
+        "user": 2,
+        "question": 66,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-02T16:31:51.944Z",
+        "next_review_time": "2026-01-02T16:31:51.943Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 31,
+    "fields": {
+        "user": 2,
+        "question": 38,
+        "streak": 2,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:31:51.936Z",
+        "next_review_time": "2026-01-02T22:31:51.936Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 32,
+    "fields": {
+        "user": 2,
+        "question": 36,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.577Z",
+        "next_review_time": "2026-01-02T17:14:26.577Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 33,
+    "fields": {
+        "user": 2,
+        "question": 67,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-02T16:31:51.961Z",
+        "next_review_time": "2026-01-02T16:31:51.961Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 34,
+    "fields": {
+        "user": 2,
+        "question": 46,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.590Z",
+        "next_review_time": "2026-01-02T17:14:26.590Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 35,
+    "fields": {
+        "user": 2,
+        "question": 39,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.597Z",
+        "next_review_time": "2026-01-02T17:14:26.597Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 36,
+    "fields": {
+        "user": 2,
+        "question": 77,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.606Z",
+        "next_review_time": "2026-01-02T17:14:26.606Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 37,
+    "fields": {
+        "user": 2,
+        "question": 79,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.614Z",
+        "next_review_time": "2026-01-02T17:14:26.614Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 38,
+    "fields": {
+        "user": 2,
+        "question": 35,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-02T16:31:51.957Z",
+        "next_review_time": "2026-01-02T16:31:51.957Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 39,
+    "fields": {
+        "user": 2,
+        "question": 31,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.630Z",
+        "next_review_time": "2026-01-02T17:14:26.630Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 40,
+    "fields": {
+        "user": 2,
+        "question": 58,
+        "streak": 1,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-02T16:20:49.911Z",
+        "next_review_time": "2026-01-02T17:20:49.911Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 41,
+    "fields": {
+        "user": 2,
+        "question": 60,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.645Z",
+        "next_review_time": "2026-01-02T17:14:26.644Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 42,
+    "fields": {
+        "user": 2,
+        "question": 57,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.652Z",
+        "next_review_time": "2026-01-02T17:14:26.652Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 43,
+    "fields": {
+        "user": 2,
+        "question": 47,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.660Z",
+        "next_review_time": "2026-01-02T17:14:26.660Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 44,
+    "fields": {
+        "user": 2,
+        "question": 76,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.667Z",
+        "next_review_time": "2026-01-02T17:14:26.667Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 45,
+    "fields": {
+        "user": 2,
+        "question": 44,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.674Z",
+        "next_review_time": "2026-01-02T17:14:26.674Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 46,
+    "fields": {
+        "user": 2,
+        "question": 51,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.681Z",
+        "next_review_time": "2026-01-02T17:14:26.681Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 47,
+    "fields": {
+        "user": 2,
+        "question": 32,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-02T16:31:51.940Z",
+        "next_review_time": "2026-01-02T16:31:51.940Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 48,
+    "fields": {
+        "user": 2,
+        "question": 74,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.695Z",
+        "next_review_time": "2026-01-02T17:14:26.695Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 49,
+    "fields": {
+        "user": 2,
+        "question": 69,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.701Z",
+        "next_review_time": "2026-01-02T17:14:26.701Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 50,
+    "fields": {
+        "user": 2,
+        "question": 55,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.707Z",
+        "next_review_time": "2026-01-02T17:14:26.707Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 51,
+    "fields": {
+        "user": 2,
+        "question": 53,
+        "streak": 0,
+        "wrong_count": 1,
+        "last_reviewed": "2026-01-02T16:31:51.947Z",
+        "next_review_time": "2026-01-02T16:31:51.947Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 52,
+    "fields": {
+        "user": 2,
+        "question": 71,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.720Z",
+        "next_review_time": "2026-01-02T17:14:26.720Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 53,
+    "fields": {
+        "user": 2,
+        "question": 56,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.726Z",
+        "next_review_time": "2026-01-02T17:14:26.726Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 54,
+    "fields": {
+        "user": 2,
+        "question": 63,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.733Z",
+        "next_review_time": "2026-01-02T17:14:26.733Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 55,
+    "fields": {
+        "user": 2,
+        "question": 72,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.739Z",
+        "next_review_time": "2026-01-02T17:14:26.739Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 56,
+    "fields": {
+        "user": 2,
+        "question": 65,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.746Z",
+        "next_review_time": "2026-01-02T17:14:26.746Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 57,
+    "fields": {
+        "user": 2,
+        "question": 59,
+        "streak": 2,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:31:51.950Z",
+        "next_review_time": "2026-01-02T22:31:51.950Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 58,
+    "fields": {
+        "user": 2,
+        "question": 41,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.759Z",
+        "next_review_time": "2026-01-02T17:14:26.759Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 59,
+    "fields": {
+        "user": 2,
+        "question": 50,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.765Z",
+        "next_review_time": "2026-01-02T17:14:26.765Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 60,
+    "fields": {
+        "user": 2,
+        "question": 49,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.771Z",
+        "next_review_time": "2026-01-02T17:14:26.771Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 61,
+    "fields": {
+        "user": 2,
+        "question": 78,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.778Z",
+        "next_review_time": "2026-01-02T17:14:26.777Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 62,
+    "fields": {
+        "user": 2,
+        "question": 75,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.784Z",
+        "next_review_time": "2026-01-02T17:14:26.784Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 63,
+    "fields": {
+        "user": 2,
+        "question": 52,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.791Z",
+        "next_review_time": "2026-01-02T17:14:26.790Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 64,
+    "fields": {
+        "user": 2,
+        "question": 45,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.797Z",
+        "next_review_time": "2026-01-02T17:14:26.797Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 65,
+    "fields": {
+        "user": 2,
+        "question": 70,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.803Z",
+        "next_review_time": "2026-01-02T17:14:26.803Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 66,
+    "fields": {
+        "user": 2,
+        "question": 34,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.809Z",
+        "next_review_time": "2026-01-02T17:14:26.809Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 67,
+    "fields": {
+        "user": 2,
+        "question": 64,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.815Z",
+        "next_review_time": "2026-01-02T17:14:26.815Z"
+    }
+},
+{
+    "model": "quiz.studylog",
+    "pk": 68,
+    "fields": {
+        "user": 2,
+        "question": 48,
+        "streak": 1,
+        "wrong_count": 0,
+        "last_reviewed": "2026-01-02T16:14:26.821Z",
+        "next_review_time": "2026-01-02T17:14:26.821Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 1,
+    "fields": {
+        "user": 1,
+        "score": 1,
+        "total": 6,
+        "date": "2026-01-01T15:07:17.288Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 2,
+    "fields": {
+        "user": 2,
+        "score": 2,
+        "total": 6,
+        "date": "2026-01-02T14:39:42.651Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 3,
+    "fields": {
+        "user": 2,
+        "score": 1,
+        "total": 4,
+        "date": "2026-01-02T14:45:05.051Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 4,
+    "fields": {
+        "user": 2,
+        "score": 5,
+        "total": 5,
+        "date": "2026-01-02T14:51:57.271Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 5,
+    "fields": {
+        "user": 2,
+        "score": 5,
+        "total": 6,
+        "date": "2026-01-02T14:52:09.976Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 6,
+    "fields": {
+        "user": 2,
+        "score": 6,
+        "total": 6,
+        "date": "2026-01-02T15:19:59.840Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 7,
+    "fields": {
+        "user": 2,
+        "score": 2,
+        "total": 5,
+        "date": "2026-01-02T15:39:11.178Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 8,
+    "fields": {
+        "user": 2,
+        "score": 0,
+        "total": 3,
+        "date": "2026-01-02T15:39:24.453Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 9,
+    "fields": {
+        "user": 2,
+        "score": 3,
+        "total": 3,
+        "date": "2026-01-02T15:40:41.225Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 10,
+    "fields": {
+        "user": 2,
+        "score": 4,
+        "total": 6,
+        "date": "2026-01-02T15:46:10.880Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 11,
+    "fields": {
+        "user": 2,
+        "score": 2,
+        "total": 2,
+        "date": "2026-01-02T15:46:22.486Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 12,
+    "fields": {
+        "user": 2,
+        "score": 0,
+        "total": 1,
+        "date": "2026-01-02T15:56:38.684Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 13,
+    "fields": {
+        "user": 2,
+        "score": 0,
+        "total": 0,
+        "date": "2026-01-02T15:56:56.272Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 14,
+    "fields": {
+        "user": 2,
+        "score": 48,
+        "total": 49,
+        "date": "2026-01-02T16:14:26.824Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 15,
+    "fields": {
+        "user": 2,
+        "score": 1,
+        "total": 1,
+        "date": "2026-01-02T16:20:49.924Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 16,
+    "fields": {
+        "user": 2,
+        "score": 1,
+        "total": 1,
+        "date": "2026-01-02T16:20:58.380Z"
+    }
+},
+{
+    "model": "quiz.examresult",
+    "pk": 17,
+    "fields": {
+        "user": 2,
+        "score": 3,
+        "total": 9,
+        "date": "2026-01-02T16:31:51.963Z"
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 1,
+    "fields": {
+        "exam_result": 3,
+        "question": 8,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 2,
+    "fields": {
+        "exam_result": 3,
+        "question": 10,
+        "user_answer": 2,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 3,
+    "fields": {
+        "exam_result": 3,
+        "question": 7,
+        "user_answer": 3,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 4,
+    "fields": {
+        "exam_result": 3,
+        "question": 9,
+        "user_answer": 4,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 5,
+    "fields": {
+        "exam_result": 4,
+        "question": 12,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 6,
+    "fields": {
+        "exam_result": 4,
+        "question": 11,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 7,
+    "fields": {
+        "exam_result": 4,
+        "question": 10,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 8,
+    "fields": {
+        "exam_result": 4,
+        "question": 9,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 9,
+    "fields": {
+        "exam_result": 4,
+        "question": 7,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 10,
+    "fields": {
+        "exam_result": 5,
+        "question": 10,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 11,
+    "fields": {
+        "exam_result": 5,
+        "question": 7,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 12,
+    "fields": {
+        "exam_result": 5,
+        "question": 11,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 13,
+    "fields": {
+        "exam_result": 5,
+        "question": 12,
+        "user_answer": 4,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 14,
+    "fields": {
+        "exam_result": 5,
+        "question": 9,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 15,
+    "fields": {
+        "exam_result": 5,
+        "question": 8,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 16,
+    "fields": {
+        "exam_result": 6,
+        "question": 11,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 17,
+    "fields": {
+        "exam_result": 6,
+        "question": 10,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 18,
+    "fields": {
+        "exam_result": 6,
+        "question": 7,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 19,
+    "fields": {
+        "exam_result": 6,
+        "question": 8,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 20,
+    "fields": {
+        "exam_result": 6,
+        "question": 9,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 21,
+    "fields": {
+        "exam_result": 6,
+        "question": 12,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 22,
+    "fields": {
+        "exam_result": 7,
+        "question": 12,
+        "user_answer": 2,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 23,
+    "fields": {
+        "exam_result": 7,
+        "question": 11,
+        "user_answer": 2,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 24,
+    "fields": {
+        "exam_result": 7,
+        "question": 9,
+        "user_answer": 2,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 25,
+    "fields": {
+        "exam_result": 7,
+        "question": 7,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 26,
+    "fields": {
+        "exam_result": 7,
+        "question": 8,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 27,
+    "fields": {
+        "exam_result": 8,
+        "question": 12,
+        "user_answer": 2,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 28,
+    "fields": {
+        "exam_result": 8,
+        "question": 9,
+        "user_answer": 2,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 29,
+    "fields": {
+        "exam_result": 8,
+        "question": 11,
+        "user_answer": 2,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 30,
+    "fields": {
+        "exam_result": 9,
+        "question": 12,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 31,
+    "fields": {
+        "exam_result": 9,
+        "question": 9,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 32,
+    "fields": {
+        "exam_result": 9,
+        "question": 11,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 33,
+    "fields": {
+        "exam_result": 10,
+        "question": 23,
+        "user_answer": 2,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 34,
+    "fields": {
+        "exam_result": 10,
+        "question": 20,
+        "user_answer": 4,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 35,
+    "fields": {
+        "exam_result": 10,
+        "question": 22,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 36,
+    "fields": {
+        "exam_result": 10,
+        "question": 24,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 37,
+    "fields": {
+        "exam_result": 10,
+        "question": 19,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 38,
+    "fields": {
+        "exam_result": 10,
+        "question": 21,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 39,
+    "fields": {
+        "exam_result": 11,
+        "question": 23,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 40,
+    "fields": {
+        "exam_result": 11,
+        "question": 20,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 41,
+    "fields": {
+        "exam_result": 12,
+        "question": 29,
+        "user_answer": 4,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 42,
+    "fields": {
+        "exam_result": 14,
+        "question": 42,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 43,
+    "fields": {
+        "exam_result": 14,
+        "question": 73,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 44,
+    "fields": {
+        "exam_result": 14,
+        "question": 37,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 45,
+    "fields": {
+        "exam_result": 14,
+        "question": 54,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 46,
+    "fields": {
+        "exam_result": 14,
+        "question": 43,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 47,
+    "fields": {
+        "exam_result": 14,
+        "question": 68,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 48,
+    "fields": {
+        "exam_result": 14,
+        "question": 61,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 49,
+    "fields": {
+        "exam_result": 14,
+        "question": 33,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 50,
+    "fields": {
+        "exam_result": 14,
+        "question": 40,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 51,
+    "fields": {
+        "exam_result": 14,
+        "question": 62,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 52,
+    "fields": {
+        "exam_result": 14,
+        "question": 66,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 53,
+    "fields": {
+        "exam_result": 14,
+        "question": 38,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 54,
+    "fields": {
+        "exam_result": 14,
+        "question": 36,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 55,
+    "fields": {
+        "exam_result": 14,
+        "question": 67,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 56,
+    "fields": {
+        "exam_result": 14,
+        "question": 46,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 57,
+    "fields": {
+        "exam_result": 14,
+        "question": 39,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 58,
+    "fields": {
+        "exam_result": 14,
+        "question": 77,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 59,
+    "fields": {
+        "exam_result": 14,
+        "question": 79,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 60,
+    "fields": {
+        "exam_result": 14,
+        "question": 35,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 61,
+    "fields": {
+        "exam_result": 14,
+        "question": 31,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 62,
+    "fields": {
+        "exam_result": 14,
+        "question": 58,
+        "user_answer": 3,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 63,
+    "fields": {
+        "exam_result": 14,
+        "question": 60,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 64,
+    "fields": {
+        "exam_result": 14,
+        "question": 57,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 65,
+    "fields": {
+        "exam_result": 14,
+        "question": 47,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 66,
+    "fields": {
+        "exam_result": 14,
+        "question": 76,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 67,
+    "fields": {
+        "exam_result": 14,
+        "question": 44,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 68,
+    "fields": {
+        "exam_result": 14,
+        "question": 51,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 69,
+    "fields": {
+        "exam_result": 14,
+        "question": 32,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 70,
+    "fields": {
+        "exam_result": 14,
+        "question": 74,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 71,
+    "fields": {
+        "exam_result": 14,
+        "question": 69,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 72,
+    "fields": {
+        "exam_result": 14,
+        "question": 55,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 73,
+    "fields": {
+        "exam_result": 14,
+        "question": 53,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 74,
+    "fields": {
+        "exam_result": 14,
+        "question": 71,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 75,
+    "fields": {
+        "exam_result": 14,
+        "question": 56,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 76,
+    "fields": {
+        "exam_result": 14,
+        "question": 63,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 77,
+    "fields": {
+        "exam_result": 14,
+        "question": 72,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 78,
+    "fields": {
+        "exam_result": 14,
+        "question": 65,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 79,
+    "fields": {
+        "exam_result": 14,
+        "question": 59,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 80,
+    "fields": {
+        "exam_result": 14,
+        "question": 41,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 81,
+    "fields": {
+        "exam_result": 14,
+        "question": 50,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 82,
+    "fields": {
+        "exam_result": 14,
+        "question": 49,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 83,
+    "fields": {
+        "exam_result": 14,
+        "question": 78,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 84,
+    "fields": {
+        "exam_result": 14,
+        "question": 75,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 85,
+    "fields": {
+        "exam_result": 14,
+        "question": 52,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 86,
+    "fields": {
+        "exam_result": 14,
+        "question": 45,
+        "user_answer": 3,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 87,
+    "fields": {
+        "exam_result": 14,
+        "question": 70,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 88,
+    "fields": {
+        "exam_result": 14,
+        "question": 34,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 89,
+    "fields": {
+        "exam_result": 14,
+        "question": 64,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 90,
+    "fields": {
+        "exam_result": 14,
+        "question": 48,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 91,
+    "fields": {
+        "exam_result": 15,
+        "question": 58,
+        "user_answer": 4,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 92,
+    "fields": {
+        "exam_result": 16,
+        "question": 29,
+        "user_answer": 2,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 93,
+    "fields": {
+        "exam_result": 17,
+        "question": 42,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 94,
+    "fields": {
+        "exam_result": 17,
+        "question": 38,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 95,
+    "fields": {
+        "exam_result": 17,
+        "question": 32,
+        "user_answer": 1,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 96,
+    "fields": {
+        "exam_result": 17,
+        "question": 66,
+        "user_answer": 1,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 97,
+    "fields": {
+        "exam_result": 17,
+        "question": 53,
+        "user_answer": 1,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 98,
+    "fields": {
+        "exam_result": 17,
+        "question": 59,
+        "user_answer": 1,
+        "is_correct": true
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 99,
+    "fields": {
+        "exam_result": 17,
+        "question": 68,
+        "user_answer": 1,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 100,
+    "fields": {
+        "exam_result": 17,
+        "question": 35,
+        "user_answer": 1,
+        "is_correct": false
+    }
+},
+{
+    "model": "quiz.examdetail",
+    "pk": 101,
+    "fields": {
+        "exam_result": 17,
+        "question": 67,
+        "user_answer": 1,
+        "is_correct": false
+    }
+}
+]

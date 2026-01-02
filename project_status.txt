@@ -1,0 +1,197 @@
+📂 프로젝트 분석 명세서: Streamlit CBT (v1.0)
+1. 기술 스펙 (Tech Stack)
+프론트엔드/백엔드 통합: Python Streamlit
+
+데이터베이스: Google Sheets (DB 대용)
+
+API 연동: gspread, oauth2client (Google Service Account 인증)
+
+데이터 처리: Pandas (데이터프레임 조작)
+
+2. 데이터 구조 (Google Sheets Schema)
+총 3개의 시트(Tab)로 데이터를 관리하고 있습니다.
+
+① questions (문제 은행)
+역할: 업로드한 모든 기출문제 원본 저장
+
+컬럼:
+
+question (PK 역할): 질문 텍스트
+
+option1 ~ option4: 보기 1~4
+
+answer: 정답 번호 (1~4)
+
+explanation: 해설
+
+source_file: 출처 파일명 (예: day1.xlsx)
+
+additional_info: 추가 힌트
+
+② study_state (학습 상태 - 핵심 로직)
+역할: 각 문제별로 사용자의 암기 상태 및 복습 일정 관리
+
+컬럼:
+
+streak: 연속 정답 횟수 (1 -> 3 -> 7일 간격 계산용)
+
+wrong_count: 틀린 횟수 누적
+
+last_solved: 마지막 풀이 시각
+
+next_review: 다음 복습 예정 시각 (알고리즘에 의해 계산됨)
+
+last_result: 마지막 결과 (1: 정답, 0: 오답)
+
+③ history (풀이 이력)
+역할: 사용자가 문제를 풀 때마다 로그(Log)를 남김
+
+컬럼: date, question, user_choice, is_correct, explanation
+
+3. 핵심 기능 및 알고리즘
+(1) 스마트 복습 알고리즘 (Spaced Repetition)
+코드 내 update_study_state_sheet 함수에 구현됨.
+
+정답 시: streak가 1씩 증가하며, 복습 간격을 늘림.
+
+1회 맞춤 → 1일 뒤 복습
+
+2회 연속 맞춤 → 3일 뒤 복습
+
+3회 이상 연속 맞춤 → 7일 뒤 복습
+
+오답 시: streak를 0으로 초기화하고, 복습 날짜를 '오늘'로 설정 (즉시 복습).
+
+(2) 파일 업로드 및 파싱
+Excel/CSV 파일을 업로드하면 pandas로 읽음.
+
+컬럼명을 자동으로 매핑하여 questions 시트에 추가(append).
+
+(3) 문제 풀이 UI
+st.session_state를 활용하여 새로고침 없이 문제 인덱스(idx)를 넘김.
+
+JavaScript 주입: 키보드 단축키(숫자 1~4, Enter, 화살표) 지원을 위해 커스텀 JS 코드를 삽입함.
+
+4. 메뉴 구성 (User Flow)
+🏠 홈: 학습할 파일(source_file)을 선택하여 문제 로드.
+
+🎲 랜덤 테스트: 조건(맞은 것/틀린 것/안 푼 것)을 필터링하여 무작위 n문제 추출.
+
+🧠 스마트 복습: next_review 시간이 현재 시간보다 과거인(복습해야 할) 문제만 필터링하여 출제.
+
+📊 현황판: 전체 문제 중 '암기 완료(🟢)', '틀린 문제(🔴)', '미진행(⚪)' 비율 시각화.
+
+📖 전체 보기: DB에 저장된 모든 문제를 표 형태로 조회.
+
+💡 Django 이관 시 고려사항 (Summary)
+이 코드를 Django로 바꿀 때 가장 크게 바뀌어야 할 부분은 다음과 같습니다.
+
+DB 교체: Google Sheets API 호출 방식 → models.py (SQLite/PostgreSQL) 쿼리 방식으로 변경.
+
+상태 관리: st.session_state (메모리 저장) → DB에 저장하거나 세션(Session) 활용.
+
+UI: st.radio, st.button → HTML <form>, <input type="radio">, JavaScript 이벤트 리스너로 직접 구현.
+
+알고리즘: update_study_state_sheet 함수의 로직을 Django의 views.py 내 채점 로직으로 이동.
+
+오후 8:24 2026-01-01
+
+오후 8:20 2026-01-01
+📂 Django CBT 프로젝트 진행 상황 (Project Context)
+1. 프로젝트 개요 (Overview)
+프로젝트명: Django 기반 나만의 CBT/단어 암기 서비스
+
+목표: 엑셀로 단어/문제를 업로드하고, 폴더(계층) 구조로 관리하며, 키보드 단축키를 활용해 효율적으로 학습(Flashcard UX)하는 웹 서비스 구현.
+
+기술 스택:
+
+BE: Python 3.x, Django 5.x
+
+DB: SQLite (개발용)
+
+FE: HTML5, Bootstrap 5, Vanilla JS (키보드 이벤트 처리)
+
+Data: Pandas (엑셀 처리)
+
+2. 데이터베이스 모델링 (Database Schema)
+현재 quiz 앱에 4개의 모델이 정의됨. (초기화 후 마이그레이션 완료)
+
+Category (카테고리/폴더)
+
+name: 폴더명 (CharField)
+
+parent: 상위 폴더 (ForeignKey to self, Nullable) → 계층형 트리 구조 구현
+
+related_name='children' 사용.
+
+Question (문제 은행)
+
+category: 소속 폴더 (ForeignKey to Category)
+
+question_text, option1~4, answer, explanation 포함.
+
+StudyLog (학습 기록 - 알고리즘용)
+
+streak: 연속 정답 횟수
+
+wrong_count: 오답 횟수
+
+next_review: 복습 예정일 (Spaced Repetition 대비용)
+
+ExamResult (시험 결과)
+
+score, total, date 저장.
+
+3. 구현된 핵심 기능 (Key Features)
+A. 📂 계층형 카테고리 (Folder System)
+
+Logic: views.py의 home 함수 하나에서 최상위 폴더(parent=None)와 하위 폴더 진입(category_id)을 모두 처리.
+
+UI: Breadcrumb(경로) 네비게이션, 상위/하위 폴더 이동, 폴더 내 문제 개수 표시.
+
+B. ⌨️ 학습 모드 UX (Interactive Exam)
+
+Logic: exam.html 내 JavaScript로 SPA(Single Page Application)처럼 동작.
+
+Controls:
+
+1, 2, 3, 4: 보기 선택 (Radio input 제어)
+
+Enter: 정답 확인/해설 토글 (즉시 피드백)
+
++, =, →: 다음 문제 이동
+
+-, ←: 이전 문제 이동
+
+Feedback: 정답 시 초록색, 오답 시 빨간색 하이라이트 + 해설 박스 표시.
+
+Submission: 마지막 문제에서만 '최종 제출' 버튼 활성화.
+
+C. 📥 엑셀 대량 업로드 (Data Import)
+
+Logic: pandas를 이용해 .xlsx, .csv 파싱.
+
+Flow: 관리자가 업로드 페이지에서 **'저장할 카테고리'**를 선택하고 파일을 올리면 해당 폴더로 DB 생성.
+
+4. 현재 파일 구조 및 상태 (Current State)
+Plaintext
+
+word_quiz/
+├── config/
+│   ├── settings.py (quiz 앱 등록, 언어/시간 설정)
+│   └── urls.py (quiz.urls include)
+├── quiz/
+│   ├── models.py (Category, Question 등 정의)
+│   ├── views.py (home, exam, result, upload_questions 구현)
+│   ├── urls.py (path 설정: home, upload, exam, result, category_view)
+│   ├── forms.py (UploadFileForm)
+│   └── templates/quiz/
+│       ├── home.html (폴더 탐색기 UI)
+│       ├── exam.html (JS 기반 키보드 학습 UI)
+│       ├── result.html (채점 결과 및 오답노트)
+│       └── upload.html (파일 업로드)
+└── db.sqlite3 (Category 구조 반영하여 초기화됨)
+5. 다음 단계 (Next Steps)
+알고리즘 고도화: StudyLog를 활용하여 틀린 문제는 자주, 맞은 문제는 나중에 출제하는 에빙하우스 로직 구현 예정.
+
+UI 개선: 대시보드 시각화 등.

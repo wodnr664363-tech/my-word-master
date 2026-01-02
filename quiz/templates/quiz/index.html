@@ -1,0 +1,110 @@
+{% extends "quiz/base.html" %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 1000px;">
+    
+    <div class="text-center mb-5">
+        <h1 class="fw-bold display-5 mb-3">🧠 Word Master</h1>
+        <p class="text-muted fs-5">나만의 맞춤형 단어 학습 플랫폼</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+        
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 hover-card">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4 display-4">📚</div>
+                    <h3 class="card-title fw-bold mb-3">문제 풀기</h3>
+                    <p class="card-text text-muted mb-4">
+                        단어장을 만들고 다양한 모드로<br>단어를 암기하세요.
+                    </p>
+                    <a href="{% url 'quiz:learning_home' %}" class="btn btn-primary btn-lg w-100 fw-bold rounded-pill">
+                        바로 가기
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 hover-card">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4 display-4">⚡</div>
+                    <h3 class="card-title fw-bold mb-3">오답 정리</h3>
+                    <p class="card-text text-muted mb-4">
+                        집중 공략과 전체 복습으로<br>약점을 완벽 보완하세요.
+                    </p>
+                    <a href="{% url 'quiz:review_home' %}" class="btn btn-warning btn-lg w-100 fw-bold rounded-pill text-white">
+                        복습 하기
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 hover-card">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4 display-4">📊</div>
+                    <h3 class="card-title fw-bold mb-3">학습 기록</h3>
+                    <p class="card-text text-muted mb-4">
+                        날짜별 점수와 상세 풀이 내역을<br>확인하세요.
+                    </p>
+                    <a href="{% url 'quiz:history_home' %}" class="btn btn-success btn-lg w-100 fw-bold rounded-pill">
+                        기록 보기
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 hover-card bg-dark text-white">
+                <div class="card-body p-4 d-flex flex-column flex-md-row align-items-center justify-content-between">
+                    
+                    <div class="d-flex align-items-center mb-3 mb-md-0">
+                        <div class="display-4 me-4">⏰</div>
+                        
+                        <div class="text-center text-md-start">
+                            <h4 class="fw-bold mb-2">
+                                {{ time_msg|safe }}
+                            </h4>
+                            
+                            <p class="text-white-50 mb-0 fs-5">
+                                {% if ready_count > 0 %}
+                                    현재 <strong class="text-warning border-bottom border-warning">{{ ready_count }}개의 단어장</strong>에서<br>
+                                    복습을 기다리고 있습니다! 🔥
+                                {% else %}
+                                    현재 모든 복습을 완료했습니다.<br>
+                                    완벽합니다! ✨
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'quiz:smart_review' %}" class="btn btn-success btn-lg px-5 fw-bold rounded-pill shadow position-relative">
+                        복습 하러 가기 ▶
+                        {% if ready_count > 0 %}
+                        <span class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-light rounded-circle">
+                            <span class="visually-hidden">New alerts</span>
+                        </span>
+                        {% endif %}
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+</style>
+{% endblock %}

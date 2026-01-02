@@ -1,0 +1,91 @@
+{% extends "quiz/base.html" %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 800px;">
+    
+    <div class="card shadow-sm border-0 text-center py-5">
+        <div class="card-body">
+            <h1 class="display-1 mb-3">
+                {% if score == total %}🏆{% elif score > total|add:"-3" %}👏{% else %}📝{% endif %}
+            </h1>
+            <h2 class="fw-bold mb-3">시험 결과</h2>
+            <h3 class="display-4 fw-bold text-primary mb-4">
+                {{ score }} / {{ total }}
+            </h3>
+            
+            <p class="fs-5 text-muted mb-5">
+                {% if score == total %}
+                    🎉 완벽합니다! 모든 단어를 마스터하셨네요!
+                {% elif score >= total|add:"-2" %}
+                    💪 아깝습니다! 조금만 더 하면 만점이에요.
+                {% else %}
+                    🔥 괜찮습니다. 오답을 확인하고 다시 복습해봐요!
+                {% endif %}
+            </p>
+
+            <div class="d-flex justify-content-center gap-2">
+                <a href="{% url 'quiz:learning_home' %}" class="btn btn-outline-primary btn-lg fw-bold">
+                    📂 다른 문제 풀기
+                </a>
+                
+                <a href="{% url 'quiz:index' %}" class="btn btn-secondary btn-lg fw-bold">
+                    🏠 메인으로
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-4">
+        <div class="card-header bg-white border-bottom py-3">
+            <h5 class="fw-bold mb-0">📋 상세 풀이 내역</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 10%;">결과</th>
+                        <th class="text-start" style="width: 30%;">단어</th>
+                        <th class="text-start" style="width: 30%;">정답 (뜻)</th>
+                        <th class="text-start" style="width: 30%;">내 답안</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in result_details %}
+                    <tr class="{% if not item.is_correct %}table-danger bg-opacity-10{% endif %}">
+                        <td>
+                            {% if item.is_correct %}
+                                <span class="badge bg-success rounded-pill">정답</span>
+                            {% else %}
+                                <span class="badge bg-danger rounded-pill">오답</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-start fw-bold">{{ item.question.question_text }}</td>
+                        <td class="text-start text-primary">{{ item.question.answer_text }}</td>
+                        <td class="text-start">
+                            {% if item.is_correct %}
+                                <span class="text-success">
+                                    {% if item.user_ans == 1 %}{{ item.question.option1 }}
+                                    {% elif item.user_ans == 2 %}{{ item.question.option2 }}
+                                    {% elif item.user_ans == 3 %}{{ item.question.option3 }}
+                                    {% elif item.user_ans == 4 %}{{ item.question.option4 }}
+                                    {% endif %}
+                                </span>
+                            {% else %}
+                                <span class="text-danger text-decoration-line-through">
+                                    {% if item.user_ans == 1 %}{{ item.question.option1 }}
+                                    {% elif item.user_ans == 2 %}{{ item.question.option2 }}
+                                    {% elif item.user_ans == 3 %}{{ item.question.option3 }}
+                                    {% elif item.user_ans == 4 %}{{ item.question.option4 }}
+                                    {% endif %}
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

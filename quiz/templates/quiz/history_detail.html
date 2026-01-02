@@ -1,0 +1,78 @@
+{% extends "quiz/base.html" %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 900px;">
+    
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body text-center py-4">
+            <h5 class="text-muted mb-1">{{ exam.date|date:"Y년 m월 d일 H:i" }} 결과</h5>
+            <h1 class="display-4 fw-bold {% if exam.score == exam.total %}text-success{% else %}text-primary{% endif %}">
+                {{ exam.score }} <span class="fs-4 text-dark">/ {{ exam.total }}</span>
+            </h1>
+            <p class="mb-0 text-muted">상세 풀이 내역을 확인하세요.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3 fw-bold">
+            📋 문제별 상세 내역
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 10%;">결과</th>
+                        <th class="text-start" style="width: 25%;">단어</th>
+                        <th class="text-start" style="width: 30%;">정답 (뜻)</th>
+                        <th class="text-start" style="width: 35%;">내가 고른 답</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in details %}
+                    <tr class="{% if not item.is_correct %}table-danger bg-opacity-10{% endif %}">
+                        <td>
+                            {% if item.is_correct %}
+                                <span class="badge bg-success rounded-pill">정답</span>
+                            {% else %}
+                                <span class="badge bg-danger rounded-pill">오답</span>
+                            {% endif %}
+                        </td>
+                        
+                        <td class="text-start fw-bold">{{ item.question.question_text }}</td>
+                        
+                        <td class="text-start text-primary fw-bold">{{ item.question.answer_text }}</td>
+                        
+                        <td class="text-start">
+                            {% if item.is_correct %}
+                                <span class="text-success fw-bold">
+                                    {% if item.user_answer == 1 %}{{ item.question.option1 }}
+                                    {% elif item.user_answer == 2 %}{{ item.question.option2 }}
+                                    {% elif item.user_answer == 3 %}{{ item.question.option3 }}
+                                    {% elif item.user_answer == 4 %}{{ item.question.option4 }}
+                                    {% endif %}
+                                </span>
+                            {% else %}
+                                <span class="text-danger text-decoration-line-through me-2">
+                                    {% if item.user_answer == 1 %}{{ item.question.option1 }}
+                                    {% elif item.user_answer == 2 %}{{ item.question.option2 }}
+                                    {% elif item.user_answer == 3 %}{{ item.question.option3 }}
+                                    {% elif item.user_answer == 4 %}{{ item.question.option4 }}
+                                    {% endif %}
+                                </span>
+                                <span class="badge bg-warning text-dark">오답</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-center mt-4 pb-5">
+        <a href="{% url 'quiz:history_home' %}" class="btn btn-secondary fw-bold">
+            ⬅️ 목록으로
+        </a>
+    </div>
+</div>
+{% endblock %}

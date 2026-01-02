@@ -1,0 +1,92 @@
+{% extends "quiz/base.html" %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 600px;">
+    
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white border-bottom pt-4 pb-3">
+            <h4 class="fw-bold text-center">📒 새 단어장 만들기</h4>
+            <p class="text-center text-muted small mb-0">
+                📂 <strong>{{ category.name }}</strong> 폴더에 추가됩니다.
+            </p>
+        </div>
+        
+        <div class="card-body p-4">
+            
+            <div class="alert alert-primary bg-light border-primary mb-4" role="alert">
+                <h6 class="fw-bold text-primary mb-2">📢 엑셀 파일 작성 가이드</h6>
+                <p class="small mb-2">가지고 계신 엑셀(.xlsx)이나 CSV 파일을 업로드하면 문제가 자동으로 생성됩니다.</p>
+                
+                <div class="table-responsive bg-white border rounded p-2 mb-2">
+                    <table class="table table-bordered table-sm text-center mb-0" style="font-size: 0.85rem;">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-primary">단어 (필수)</th>
+                                <th class="text-primary">뜻 (필수)</th>
+                                <th class="text-muted">추가 사항 (선택)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Apple</td>
+                                <td>사과</td>
+                                <td>명사</td>
+                            </tr>
+                            <tr>
+                                <td>Run</td>
+                                <td>달리다</td>
+                                <td>동사</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <ul class="small text-muted mb-0 ps-3">
+                    <li>첫 번째 줄(헤더)에 <strong>'단어', '뜻'</strong>이 정확히 적혀 있어야 합니다.</li>
+                    <li>오답 보기는 다른 단어들의 뜻을 섞어서 <strong>자동으로 생성</strong>됩니다.</li>
+                </ul>
+            </div>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label for="id_title" class="form-label fw-bold">단어장 이름</label>
+                    {{ form.title }} 
+                    <div class="form-text">비워두면 파일명이 단어장 이름이 됩니다.</div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="id_file" class="form-label fw-bold">엑셀 파일 선택</label>
+                    {{ form.file }}
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary fw-bold py-2">
+                        🚀 단어장 생성하기
+                    </button>
+                    <a href="{% url 'quiz:category_view' category.id %}" class="btn btn-outline-secondary py-2">
+                        취소
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const titleInput = document.getElementById('id_title');
+        const fileInput = document.getElementById('id_file');
+
+        if(titleInput) {
+            titleInput.classList.add('form-control');
+            titleInput.placeholder = "예: 중등 영단어 Day 1";
+        }
+        if(fileInput) {
+            fileInput.classList.add('form-control');
+        }
+    });
+</script>
+{% endblock %}

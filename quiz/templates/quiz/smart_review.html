@@ -1,0 +1,53 @@
+{% extends "quiz/base.html" %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 800px;">
+    
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-success">⏰ 스마트 복습</h2>
+        <p class="text-muted">망각 곡선 주기에 도달한 단어만 쏙쏙 골라 복습하세요.</p>
+    </div>
+
+    <form method="POST" action="{% url 'quiz:smart_review' %}">
+        {% csrf_token %}
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success bg-opacity-10 fw-bold text-success py-3">
+                📂 복습 범위 선택 (현재 복습 가능한 단어 현황)
+            </div>
+            <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                <ul class="list-unstyled">
+                    {% for category in categories %}
+                        {% include "quiz/recursive_smart_review.html" with category=category %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100 btn-lg mt-4 shadow rounded-pill fw-bold">
+            선택한 범위 복습 시작 ▶
+        </button>
+    </form>
+</div>
+
+<script>
+    // 폴더 체크 시 하위 자동 선택 로직 (이전과 동일)
+    const folderChecks = document.querySelectorAll('.folder-check');
+    folderChecks.forEach(check => {
+        check.addEventListener('change', function() {
+            const parentLi = this.closest('li');
+            const childUl = parentLi.querySelector('ul');
+            if (childUl) {
+                const childrenChecks = childUl.querySelectorAll('input[type="checkbox"]');
+                childrenChecks.forEach(child => {
+                    // 비활성화(disabled)된 완벽한 단어장은 체크 안 되게 하려면 조건 추가 가능
+                    if(!child.disabled) {
+                        child.checked = this.checked;
+                        child.dispatchEvent(new Event('change'));
+                    }
+                });
+            }
+        });
+    });
+</script>
+{% endblock %}

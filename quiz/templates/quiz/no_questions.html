@@ -1,0 +1,26 @@
+{% extends "quiz/base.html" %}
+
+{% block content %}
+<div class="container mt-5 text-center" style="max-width: 600px;">
+    <div class="py-5">
+        <div class="display-1 mb-3">🎉</div>
+        <h2 class="fw-bold mb-3">조건에 맞는 문제가 없습니다!</h2>
+        
+        <p class="text-muted fs-5 mb-5">
+            {% if mode == 'review' %}
+                아직 <strong class="text-success">복습 시간</strong>이 된 문제가 없습니다.<br>
+            {% elif mode == 'custom' %}
+                설정하신 기간 내에 목표 점수 미만인<br>
+                <strong class="text-danger">오답(약점)</strong>이 없습니다.<br>
+                아주 훌륭합니다! 😎
+            {% else %}
+                선택하신 범위에 문제가 없습니다.
+            {% endif %}
+        </p>
+        
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a href="{% url 'quiz:index' %}" class="btn btn-outline-secondary btn-lg px-4">메인으로</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

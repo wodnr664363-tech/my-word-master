@@ -1,0 +1,57 @@
+{% extends "quiz/base.html" %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 800px;">
+    
+    <div class="text-center mb-5">
+        <h2 class="fw-bold display-6">📊 학습 기록</h2>
+        <p class="text-muted">지난 시험 결과를 확인하고 부족한 부분을 점검하세요.</p>
+    </div>
+
+    {% if exams %}
+        <div class="list-group shadow-sm">
+            {% for exam in exams %}
+            <a href="{% url 'quiz:history_detail' exam.id %}" class="list-group-item list-group-item-action p-4 d-flex justify-content-between align-items-center hover-effect">
+                <div>
+                    <h5 class="fw-bold mb-1">
+                        {{ exam.date|date:"Y년 m월 d일" }} 
+                        <span class="text-muted fs-6 ms-2">{{ exam.date|date:"H:i" }}</span>
+                    </h5>
+                    <small class="text-muted">
+                        총 {{ exam.total }}문제 풀이
+                    </small>
+                </div>
+                
+                <div class="text-end">
+                    <span class="fs-4 fw-bold {% if exam.score == exam.total %}text-success{% else %}text-danger{% endif %}">
+                        {{ exam.score }} / {{ exam.total }}
+                    </span>
+                    <div class="small text-muted">점수</div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5 bg-light rounded border">
+            <p class="text-muted mb-3">아직 시험 기록이 없습니다.</p>
+            <a href="{% url 'quiz:learning_home' %}" class="btn btn-primary fw-bold">
+                🚀 첫 시험 보러 가기
+            </a>
+        </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{% url 'quiz:index' %}" class="text-decoration-none text-muted">
+            ⬅️ 메인으로 돌아가기
+        </a>
+    </div>
+</div>
+
+<style>
+    .hover-effect:hover {
+        background-color: #f8f9fa;
+        transform: translateX(5px);
+        transition: 0.2s;
+    }
+</style>
+{% endblock %}

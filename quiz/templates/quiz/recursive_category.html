@@ -1,0 +1,25 @@
+<li class="mb-2 ms-3">
+    <div class="form-check">
+        <input class="form-check-input folder-check" type="checkbox" name="selected_items" value="cat_{{ category.id }}" id="cat_{{ category.id }}">
+        <label class="form-check-label fw-bold" for="cat_{{ category.id }}">
+            📁 {{ category.name }}
+        </label>
+    </div>
+
+    <ul class="list-unstyled ms-4 border-start ps-3 mt-1">
+        {% for wb in category.wordbooks.all %}
+        <li class="mb-1">
+            <div class="form-check">
+                <input class="form-check-input wb-check" type="checkbox" name="selected_items" value="wb_{{ wb.id }}" id="wb_{{ wb.id }}">
+                <label class="form-check-label" for="wb_{{ wb.id }}">
+                    📕 {{ wb.title }}
+                </label>
+            </div>
+        </li>
+        {% endfor %}
+
+        {% for child in category.children.all %}
+            {% include "quiz/recursive_category.html" with category=child %}
+        {% endfor %}
+    </ul>
+</li>

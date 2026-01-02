@@ -1,0 +1,11 @@
+{% extends "quiz/base.html" %}
+{% block content %}
+<div class="container mt-5" style="max-width: 500px;">
+    <h2>📂 새 단어장 만들기</h2>
+    <form method="post" class="card p-4 mt-4">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary w-100">생성하기</button>
+    </form>
+</div>
+{% endblock %}
