@@ -121,5 +121,8 @@ STATIC_URL = 'static/'
 
 # 로그인 성공 후 이동할 페이지 (홈 화면)
 LOGIN_REDIRECT_URL = '/'
-# 로그아웃 후 이동할 페이지
-LOGOUT_REDIRECT_URL = '/'
+# # 로그아웃 후 이동할 페이지
+# LOGOUT_REDIRECT_URL = '/'
+
+# 로그아웃 후 로그인 페이지로 이동
+LOGOUT_REDIRECT_URL = 'common:login'

@@ -1,35 +1,30 @@
+{% if category.hint_count > 0 %}
 <li class="mb-2 ms-3">
     <div class="form-check d-flex align-items-center">
-        <input class="form-check-input folder-check me-2" type="checkbox" name="selected_items" value="cat_{{ category.id }}" id="cat_{{ category.id }}">
-        <label class="form-check-label fw-bold" for="cat_{{ category.id }}">
-            📁 {{ category.name }}
-            <span id="badge-cat-{{ category.id }}" class="badge bg-danger bg-opacity-10 text-danger ms-2" 
-                  style="{% if category.hint_count == 0 %}display:none;{% endif %}">
-                {{ category.hint_count }}
-            </span>
+        <input class="form-check-input folder-check me-2" type="checkbox" name="selected_items" value="cat_{{ category.id }}" id="cat_hint_{{ category.id }}">
+        <label class="form-check-label fw-bold" for="cat_hint_{{ category.id }}">
+            📂 {{ category.name }}
+            <span class="badge bg-danger bg-opacity-10 text-danger ms-2">{{ category.hint_count }}</span>
         </label>
     </div>
 
     <ul class="list-unstyled ms-4 border-start ps-3 mt-1">
         {% for wb in category.wordbook_list %}
+        {% if wb.has_questions %}
         <li class="mb-1">
             <div class="form-check">
-                {% if wb.has_questions %} 
-                    <input class="form-check-input" type="checkbox" name="selected_items" value="wb_{{ wb.id }}" id="wb_{{ wb.id }}">
-                    <label class="form-check-label" for="wb_{{ wb.id }}">
-                        📕 {{ wb.title }}
-                        <span id="badge-wb-{{ wb.id }}" class="text-danger fw-bold ms-1 count-badge" style="font-size: 0.9em;">
-                            {% if wb.hint_count > 0 %} (약 {{ wb.hint_count }}개) {% endif %}
-                        </span>
-                    </label>
-                {% else %}
-                    <input class="form-check-input" type="checkbox" disabled>
-                    <label class="form-check-label text-muted text-decoration-line-through">
-                        📕 {{ wb.title }}
-                    </label>
-                {% endif %}
+                <input class="form-check-input item-checkbox" type="checkbox" name="selected_items" value="wb_{{ wb.id }}" id="wb_hint_{{ wb.id }}">
+                <label class="form-check-label" for="wb_hint_{{ wb.id }}">
+                    📕 {{ wb.title }}
+                    {% if wb.hint_count > 0 %}
+                        <span class="text-danger fw-bold ms-1">({{ wb.hint_count }}개 오답)</span>
+                    {% else %}
+                        <span class="text-muted small ms-1">(오답 없음)</span>
+                    {% endif %}
+                </label>
             </div>
         </li>
+        {% endif %}
         {% endfor %}
 
         {% for child in category.children.all %}
@@ -37,3 +32,4 @@
         {% endfor %}
     </ul>
 </li>
+{% endif %}

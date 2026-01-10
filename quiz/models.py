@@ -72,7 +72,7 @@ class ExamResult(models.Model):
 class ExamDetail(models.Model):
     exam_result = models.ForeignKey(ExamResult, on_delete=models.CASCADE, related_name='details')
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    user_answer = models.IntegerField()  # 유저가 고른 보기 번호
+    user_answer = models.CharField(max_length=255)
     is_correct = models.BooleanField()   # 정답 여부
 
     def __str__(self):

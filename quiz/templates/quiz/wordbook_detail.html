@@ -17,6 +17,9 @@
             <a href="{% url 'quiz:exam_wordbook' wordbook.id %}" class="btn btn-success fw-bold shadow-sm rounded-pill px-4">
                 시험 보기 ▶
             </a>
+            <a href="{% url 'quiz:exam_subjective' 'wb' wordbook.id %}" class="btn btn-success w-100 mt-2 shadow-sm fw-bold">
+                ✍️ 주관식 시험 보기
+            </a>
             <a href="{% url 'quiz:category_view' wordbook.category.id %}" class="btn btn-outline-secondary rounded-pill">
                 목록
             </a>

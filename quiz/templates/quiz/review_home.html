@@ -1,7 +1,7 @@
 {% extends "quiz/base.html" %}
 
 {% block content %}
-<div class="container mt-5" style="max-width: 800px;">
+<div class="container mt-5" style="max-width: 800px; padding-bottom: 100px;">
     
     <div class="text-center mb-5">
         <h2 class="fw-bold text-danger">⚡ 오답 정리 센터</h2>
@@ -52,9 +52,15 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-danger w-100 btn-lg mt-4 shadow rounded-pill fw-bold">
-            설정대로 문제 풀기 ▶
-        </button>
+        <div class="d-flex gap-2 mt-4">
+            <button type="submit" name="exam_type" value="obj" class="btn btn-danger flex-grow-1 btn-lg shadow rounded-pill fw-bold">
+                📝 객관식 풀기
+            </button>
+            <button type="submit" name="exam_type" value="sub" class="btn btn-success flex-grow-1 btn-lg shadow rounded-pill fw-bold">
+                ✍️ 주관식 풀기
+            </button>
+        </div>
+
     </form>
 </div>
 
@@ -86,10 +92,6 @@
             if (wbBadge) {
                 wbBadge.innerText = `(${count}개)`;
             }
-
-            // 폴더 합계 업데이트 (상위 폴더 찾기 로직)
-            // HTML 구조상 input value="wb_ID" 인 요소의 부모들을 찾아 올라가서 계산해야 함
-            // 하지만 간단하게 구현하기 위해, 단어장 업데이트 후 폴더는 JS로 재계산하는 게 나음
         }
         
         // 폴더 합계 재계산 (DOM 기반)
@@ -97,15 +99,8 @@
     }
 
     function recalcFolderCounts() {
-        // 모든 최상위 li를 찾아서 재귀적으로 합산
-        // 이 로직은 HTML 구조에 따라 복잡할 수 있으므로, 
-        // 간단하게 '단어장 배지' 텍스트를 파싱해서 합산하는 방식을 사용
-        
+        // (기존 로직 유지)
         const folders = document.querySelectorAll('input[value^="cat_"]');
-        
-        // 역순으로(자식부터) 계산하기 어려우므로, 간단히 화면 갱신 효과만 줌
-        // *완벽한 폴더 합계를 위해서는 API에서 카테고리 합계까지 보내주는 게 좋지만,
-        // 현재는 단어장 개수 갱신이 핵심이므로 여기까지 구현합니다.
     }
 
     // 페이지 로드 시 한 번 실행 (기본값 적용)

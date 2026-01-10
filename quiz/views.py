@@ -8,7 +8,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
 from django.utils import timezone
-from django.http import JsonResponse  # [NEW] 실시간 통신을 위해 추가됨
+from django.http import JsonResponse
 
 from .models import Question, StudyLog, ExamResult, Category, Wordbook, ExamDetail
 from .forms import CategoryForm, WordbookForm
@@ -77,7 +77,7 @@ def index(request):
         else:
             time_msg = f"방금 전(<strong>{minutes}분 전</strong>)에 학습하셨네요!"
 
-    # 2. 복습 대기 중인 단어장 개수
+    # 2. 복습 대기 중인 단어장 개수 (메인 화면 알림용)
     ready_wordbooks_count = StudyLog.objects.filter(
         user=user, 
         next_review_time__lte=now
@@ -91,12 +91,15 @@ def index(request):
 
 
 # =========================================================
-#  2. Learning Mode (일반 학습)
+#  2. Learning Mode (일반 학습 - 문제 풀기)
 # =========================================================
 
 @login_required(login_url='common:login')
 def learning_home(request, category_id=None):
-    """ 폴더 및 단어장 리스트 보기 """
+    """ 
+    [수정됨] 폴더 및 단어장 리스트 보기 
+    - 스마트 복습, 오답 노트 로직 제거됨 (순수 단어장 브라우징)
+    """
     if category_id:
         current_category = get_object_or_404(Category, id=category_id, user=request.user)
         categories = current_category.children.all()
@@ -142,11 +145,16 @@ def wordbook_detail(request, wordbook_id):
 
 @login_required(login_url='common:login')
 def smart_review(request):
-    """ 망각 곡선 이론에 따른 복습 (오늘 복습할 것만 노출) """
+    """ 
+    망각 곡선 이론에 따른 복습
+    [수정됨] 주관식/객관식 선택 가능하도록 변경
+    """
     
     # [POST] 복습 시작
     if request.method == 'POST':
         selected_ids = request.POST.getlist('selected_items')
+        exam_type = request.POST.get('exam_type', 'obj') # 버튼 값 (obj/sub)
+
         target_wordbook_ids = set()
 
         for item in selected_ids:
@@ -174,10 +182,19 @@ def smart_review(request):
             return render(request, 'quiz/no_questions.html', {'mode': 'review'})
 
         random.shuffle(questions)
-        return render(request, 'quiz/exam.html', {
-            'category': "⏰ 스마트 SRS 복습", 
-            'questions': questions
-        })
+
+        # [분기] 주관식 vs 객관식
+        if exam_type == 'sub':
+            return render(request, 'quiz/exam_subjective.html', {
+                'category': "⏰ 스마트 SRS 복습 (주관식)", 
+                'questions': questions,
+                'total_count': len(questions)
+            })
+        else:
+            return render(request, 'quiz/exam.html', {
+                'category': "⏰ 스마트 SRS 복습", 
+                'questions': questions
+            })
 
     # [GET] 화면 진입
     categories = Category.objects.filter(user=request.user, parent=None)
@@ -192,7 +209,7 @@ def smart_review(request):
     def annotate_tree(cats):
         for cat in cats:
             cat_total = 0
-            my_wordbooks = list(cat.wordbooks.all()) # 리스트 변환 (Lazy Loading 방지)
+            my_wordbooks = list(cat.wordbooks.all())
             
             for wb in my_wordbooks:
                 count = review_counts.get(wb.id, 0)
@@ -239,11 +256,13 @@ def get_review_counts(request):
 
 @login_required(login_url='common:login')
 def review_home(request):
-    """ 오답 정리 메인 (커스텀 필터링) """
+    """ 오답 정리 메인 (커스텀 필터링 + 주관식 추가) """
     
     # [POST] 복습 시작
     if request.method == 'POST':
         selected_ids = request.POST.getlist('selected_items')
+        exam_type = request.POST.get('exam_type', 'obj') # 버튼 값
+
         try:
             time_limit = int(request.POST.get('time_limit', 0)) 
             goal_streak = int(request.POST.get('goal_streak', 1))
@@ -285,19 +304,28 @@ def review_home(request):
         time_text = "전체 기간" if time_limit == 0 else f"최근 {time_limit}시간"
         title = f"⚡ {time_text} 오답 (목표 Lv.{goal_streak})"
 
-        return render(request, 'quiz/exam.html', {'category': title, 'questions': questions})
+        # [분기] 주관식 vs 객관식
+        if exam_type == 'sub':
+            return render(request, 'quiz/exam_subjective.html', {
+                'category': title + " [주관식]", 
+                'questions': questions,
+                'total_count': len(questions)
+            })
+        else:
+            return render(request, 'quiz/exam.html', {
+                'category': title, 
+                'questions': questions
+            })
 
-    # [GET] 화면 진입 (초기값: Streak < 1)
+    # [GET] 화면 진입
     categories = Category.objects.filter(user=request.user, parent=None)
 
-    # 기본적으로 Streak 0 (틀린 직후) 개수를 보여줌
     weak_logs = StudyLog.objects.filter(user=request.user, streak__lt=1).values_list('question__wordbook_id', flat=True)
     weak_counts = Counter(weak_logs)
 
     def annotate_review_tree(cats):
         for cat in cats:
             cat_total = 0
-            # [Fix] annotate로 문제 개수를 미리 세어서 체크박스 문제 해결
             my_wordbooks = list(cat.wordbooks.annotate(q_count=Count('questions')))
             
             for wb in my_wordbooks:
@@ -343,12 +371,12 @@ def exam_review(request, wordbook_id=None):
 
 
 # =========================================================
-#  5. Exam Execution (시험 실행)
+#  5. Exam Execution (시험 실행 - 일반/주관식)
 # =========================================================
 
 @login_required(login_url='common:login')
 def exam_wordbook(request, wordbook_id):
-    """ 단어장 전체 시험 """
+    """ 단어장 전체 시험 (객관식) """
     wordbook = get_object_or_404(Wordbook, id=wordbook_id, user=request.user)
     questions = list(wordbook.questions.all())
     if not questions: return redirect('quiz:wordbook_detail', wordbook_id=wordbook.id)
@@ -357,7 +385,7 @@ def exam_wordbook(request, wordbook_id):
 
 @login_required(login_url='common:login')
 def exam_multi(request):
-    """ 다중 단어장 시험 """
+    """ 다중 단어장 시험 (객관식) """
     if request.method == 'POST':
         wordbook_ids = request.POST.getlist('wordbook_ids')
         limit = int(request.POST.get('limit', 10))
@@ -377,7 +405,7 @@ def exam_multi(request):
 
 @login_required(login_url='common:login')
 def exam_by_category(request, category_id):
-    """ 폴더별 통합 시험 """
+    """ 폴더별 통합 시험 (객관식) """
     base_category = get_object_or_404(Category, id=category_id, user=request.user)
     def get_all_subcategories(cat):
         subcats = [cat]
@@ -545,7 +573,7 @@ def delete_wordbook(request, wordbook_id):
     return redirect('quiz:category_view', category_id=cat_id)
 
 # =========================================================
-#  9. 단어 개별 관리 (수정/추가/삭제) + TTS
+#  9. 단어 개별 관리 (수정/추가/삭제)
 # =========================================================
 
 @login_required(login_url='common:login')
@@ -612,3 +640,151 @@ def delete_question(request, question_id):
     wb_id = question.wordbook.id
     question.delete()
     return redirect('quiz:wordbook_detail', wordbook_id=wb_id)
+
+# =========================================================
+#  [NEW] 주관식(Subjective) 모드 기능
+# =========================================================
+
+@login_required(login_url='common:login')
+def exam_subjective(request, mode=None, id=None):
+    """ 
+    주관식 시험지 생성 (단일/다중 모두 처리) 
+    """
+    questions = []
+    category_title = "주관식 시험"
+
+    # 1. [POST] 홈 화면에서 여러 개 선택해서 왔을 때
+    if request.method == 'POST':
+        selected_ids = request.POST.getlist('wordbook_ids') # 홈 화면 체크박스 name
+        if not selected_ids:
+            return redirect('quiz:learning_home')
+        
+        questions = list(Question.objects.filter(wordbook__id__in=selected_ids))
+        first_wb = Wordbook.objects.get(id=selected_ids[0])
+        category_title = f"{first_wb.title} 외 {len(selected_ids)-1}권 (주관식)" if len(selected_ids) > 1 else f"{first_wb.title} (주관식)"
+
+    # 2. [GET] 단어장 안에서 버튼 눌러서 왔을 때 (기존 방식)
+    elif mode and id:
+        if mode == 'wb':
+            wb = get_object_or_404(Wordbook, id=id, user=request.user)
+            category_title = f"{wb.title} (주관식)"
+            questions = list(wb.questions.all())
+        elif mode == 'cat':
+            cat = get_object_or_404(Category, id=id, user=request.user)
+            category_title = f"{cat.name} (통합 주관식)"
+            def get_all_subcategories(c):
+                sub = [c]
+                for child in c.children.all(): sub.extend(get_all_subcategories(child))
+                return sub
+            all_cats = get_all_subcategories(cat)
+            questions = list(Question.objects.filter(wordbook__category__in=all_cats))
+    
+    if not questions:
+        return redirect('quiz:learning_home')
+
+    random.shuffle(questions)
+    
+    # 템플릿에 questions와 전체 개수를 넘김
+    return render(request, 'quiz/exam_subjective.html', {
+        'category': category_title, 
+        'questions': questions,
+        'total_count': len(questions)
+    })
+
+@login_required(login_url='common:login')
+def subjective_check(request):
+    """ 2단계: 가채점 화면 (시험 본 내용을 받아서 보여줌) """
+    if request.method == 'POST':
+        user_data = []
+        for key, value in request.POST.items():
+            if key.startswith('q_') and key.endswith('_text'):
+                q_id = int(key.split('_')[1])
+                user_text = value
+                grade = request.POST.get(f'q_{q_id}_grade', 'none') # 사용자가 체크 안 했으면 none
+                question = Question.objects.get(id=q_id)
+                user_data.append({'question': question, 'user_text': user_text, 'grade': grade})
+        return render(request, 'quiz/exam_subjective_result.html', {'user_data': user_data})
+    return redirect('quiz:learning_home')
+
+
+@login_required(login_url='common:login')
+def subjective_save(request):
+    """ 3단계: 최종 저장 (DB 반영) """
+    if request.method == 'POST':
+        score = 0
+        total = 0
+        exam_data_list = []
+        
+        for key, value in request.POST.items():
+            if key.startswith('final_grade_'):
+                q_id = int(key.split('_')[2])
+                final_grade = value  # 'O', 'T', 'X'
+                user_text = request.POST.get(f'final_text_{q_id}', '')
+                question = Question.objects.get(id=q_id)
+                
+                total += 1
+                is_correct = (final_grade == 'O') # O만 정답 처리
+                if is_correct: score += 1
+                
+                exam_data_list.append({
+                    'question': question, 
+                    'user_ans': user_text + (f" [{final_grade}]"), 
+                    'is_correct': is_correct
+                })
+                
+                # SRS 업데이트 (맞으면 승급, 틀리거나 세모면 초기화)
+                log, created = StudyLog.objects.get_or_create(user=request.user, question=question)
+                if is_correct: log.streak += 1
+                else: 
+                    log.streak = 0
+                    log.wrong_count += 1
+                
+                wait_time = get_next_review_delta(log.streak)
+                log.next_review_time = timezone.now() + wait_time
+                log.save()
+
+        # 결과 저장
+        exam_result = ExamResult.objects.create(user=request.user, score=score, total=total)
+        for data in exam_data_list:
+            ExamDetail.objects.create(exam_result=exam_result, question=data['question'], user_answer=data['user_ans'], is_correct=data['is_correct'])
+            
+        return redirect('quiz:history_detail', exam_id=exam_result.id)
+    return redirect('quiz:learning_home')
+
+# [NEW] 오답 노트 - 주관식 모드
+@login_required(login_url='common:login')
+def exam_subjective_wrong(request):
+    """ 틀린 문제만 모아서 주관식으로 풀기 """
+    # 1. 틀린 기록이 있는 문제 가져오기
+    wrong_logs = StudyLog.objects.filter(user=request.user, wrong_count__gt=0)
+    questions = [log.question for log in wrong_logs]
+    
+    if not questions:
+        return redirect('quiz:learning_home')
+
+    random.shuffle(questions)
+    
+    return render(request, 'quiz/exam_subjective.html', {
+        'category': "오답 노트 (주관식)", 
+        'questions': questions,
+        'total_count': len(questions)
+    })
+
+# [NEW] 스마트 복습 - 주관식 모드
+@login_required(login_url='common:login')
+def exam_subjective_smart(request):
+    """ 복습 시기가 된 문제만 모아서 주관식으로 풀기 """
+    # 1. 복습 시간이 된 문제 가져오기
+    logs = StudyLog.objects.filter(user=request.user, next_review_time__lte=timezone.now())
+    questions = [log.question for log in logs]
+    
+    if not questions:
+        return redirect('quiz:learning_home')
+
+    random.shuffle(questions)
+    
+    return render(request, 'quiz/exam_subjective.html', {
+        'category': "스마트 복습 (주관식)", 
+        'questions': questions,
+        'total_count': len(questions)
+    })

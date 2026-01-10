@@ -38,6 +38,19 @@ urlpatterns = [
     # [NEW] 실시간 오답 개수 계산 API
     path('api/review_counts/', views.get_review_counts, name='get_review_counts'),
 
+# [수정] 주관식 관련 URL (순서 중요! multi가 위에 있어야 함)
+    path('exam/subjective/multi/', views.exam_subjective, name='exam_subjective_multi'), # 다중 선택용
+    path('exam/subjective/<str:mode>/<int:id>/', views.exam_subjective, name='exam_subjective'), # 단일 선택용
+    
+    path('exam/subjective/check/', views.subjective_check, name='subjective_check'),
+    path('exam/subjective/save/', views.subjective_save, name='subjective_save'),
+
+    # [NEW] 스마트 복습 & 오답 노트 주관식 URL
+    path('exam/subjective/wrong/', views.exam_subjective_wrong, name='exam_subjective_wrong'),
+    path('exam/subjective/smart/', views.exam_subjective_smart, name='exam_subjective_smart'),
+
+    
+
     # --- 기존 기능들 (생성, 삭제, 일반 시험 등) ---
     path('category/new/', views.create_category, name='create_category'),
     path('category/new/<int:parent_id>/', views.create_category, name='create_subcategory'),

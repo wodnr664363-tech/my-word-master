@@ -1,51 +1,76 @@
 {% extends "quiz/base.html" %}
 
 {% block content %}
-<div class="container mt-5" style="max-width: 800px;">
+<div class="container mt-5" style="max-width: 800px; padding-bottom: 100px;">
     
     <div class="text-center mb-5">
-        <h2 class="fw-bold text-success">⏰ 스마트 복습</h2>
-        <p class="text-muted">망각 곡선 주기에 도달한 단어만 쏙쏙 골라 복습하세요.</p>
+        <h2 class="fw-bold text-primary">🧠 스마트 SRS 복습</h2>
+        <p class="text-muted">망각 곡선 이론에 따라 오늘 복습해야 할 단어들입니다.</p>
     </div>
 
     <form method="POST" action="{% url 'quiz:smart_review' %}">
         {% csrf_token %}
 
         <div class="card shadow-sm border-0">
-            <div class="card-header bg-success bg-opacity-10 fw-bold text-success py-3">
-                📂 복습 범위 선택 (현재 복습 가능한 단어 현황)
+            <div class="card-header bg-white fw-bold py-3 d-flex justify-content-between">
+                <span>📂 복습할 단어장 선택</span>
+                <span class="text-primary small" id="total-review-count">0개 대기중</span>
             </div>
+            
             <div class="card-body" style="max-height: 500px; overflow-y: auto;">
                 <ul class="list-unstyled">
-                    {% for category in categories %}
-                        {% include "quiz/recursive_smart_review.html" with category=category %}
-                    {% endfor %}
+                    {% if categories %}
+                        {% for category in categories %}
+                            {% include "quiz/recursive_smart_review.html" with category=category %}
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-5">
+                            <h5 class="text-muted">🎉 와우! 오늘 복습할 단어가 없습니다.</h5>
+                            <p class="small text-muted">새로운 단어를 학습하거나 내일 다시 오세요.</p>
+                            <a href="{% url 'quiz:learning_home' %}" class="btn btn-outline-primary btn-sm mt-3">새 단어 학습하러 가기</a>
+                        </div>
+                    {% endif %}
                 </ul>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-success w-100 btn-lg mt-4 shadow rounded-pill fw-bold">
-            선택한 범위 복습 시작 ▶
-        </button>
+        <div class="fixed-bottom bg-white border-top shadow p-3">
+            <div class="container d-flex justify-content-between align-items-center" style="max-width: 900px;">
+                <span class="fw-bold">
+                    <span id="sel-count" class="text-primary">0</span>개 선택됨
+                </span>
+                
+                <div class="d-flex gap-2">
+                    <button type="submit" name="exam_type" value="obj" class="btn btn-primary fw-bold px-4" id="btn-start-obj" disabled>
+                        📝 객관식 복습
+                    </button>
+                    <button type="submit" name="exam_type" value="sub" class="btn btn-success fw-bold px-4" id="btn-start-sub" disabled>
+                        ✍️ 주관식 복습
+                    </button>
+                </div>
+            </div>
+        </div>
     </form>
 </div>
 
 <script>
-    // 폴더 체크 시 하위 자동 선택 로직 (이전과 동일)
-    const folderChecks = document.querySelectorAll('.folder-check');
-    folderChecks.forEach(check => {
-        check.addEventListener('change', function() {
-            const parentLi = this.closest('li');
-            const childUl = parentLi.querySelector('ul');
-            if (childUl) {
-                const childrenChecks = childUl.querySelectorAll('input[type="checkbox"]');
-                childrenChecks.forEach(child => {
-                    // 비활성화(disabled)된 완벽한 단어장은 체크 안 되게 하려면 조건 추가 가능
-                    if(!child.disabled) {
-                        child.checked = this.checked;
-                        child.dispatchEvent(new Event('change'));
-                    }
-                });
+    // item-checkbox 클래스를 가진 요소를 찾습니다 (recursive_smart_review.html에 이 클래스가 있어야 함)
+    const checkboxes = document.querySelectorAll('.item-checkbox');
+    const countSpan = document.getElementById('sel-count');
+    const btnObj = document.getElementById('btn-start-obj');
+    const btnSub = document.getElementById('btn-start-sub');
+
+    checkboxes.forEach(cb => {
+        cb.addEventListener('change', () => {
+            const count = document.querySelectorAll('.item-checkbox:checked').length;
+            countSpan.innerText = count;
+            
+            if (count > 0) {
+                btnObj.disabled = false;
+                btnSub.disabled = false;
+            } else {
+                btnObj.disabled = true;
+                btnSub.disabled = true;
             }
         });
     });

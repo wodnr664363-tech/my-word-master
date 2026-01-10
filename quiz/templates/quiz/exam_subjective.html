@@ -1,0 +1,176 @@
+{% extends "quiz/base.html" %}
+
+{% block content %}
+<style>
+    /* 문제 카드 스타일 */
+    .question-card {
+        display: none; /* 기본적으로 숨김 */
+        transition: all 0.3s ease;
+    }
+    .question-card.active {
+        display: block; /* 현재 문제만 보임 */
+        animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .answer-section {
+        display: none; /* 정답 확인 전엔 숨김 */
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 20px;
+        border: 1px solid #e9ecef;
+    }
+</style>
+
+<div class="container mt-5" style="max-width: 700px;">
+    
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-success">{{ category }}</h4>
+        <span class="badge bg-secondary fs-6">
+            <span id="current-num">1</span> / {{ total_count }}
+        </span>
+    </div>
+
+    <div class="progress mb-4" style="height: 10px;">
+        <div id="progress-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+    </div>
+
+    <form action="{% url 'quiz:subjective_check' %}" method="POST" id="exam-form">
+        {% csrf_token %}
+        
+        {% for q in questions %}
+        <div class="question-card" id="q-card-{{ forloop.counter }}">
+            
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4 p-md-5 text-center">
+                    
+                    <h6 class="text-muted text-uppercase fw-bold mb-2">Question {{ forloop.counter }}</h6>
+                    <h1 class="display-4 fw-bold mb-3 text-dark">{{ q.question_text }}</h1>
+                    
+                    {% if q.additional_info %}
+                    <div class="alert alert-light border border-secondary border-opacity-25 fst-italic text-muted">
+                        "{{ q.additional_info }}"
+                    </div>
+                    {% endif %}
+                    
+                    <hr class="my-4">
+
+                    <div class="mb-3 text-start">
+                        <label class="form-label fw-bold">정답 입력 (뜻을 적으세요)</label>
+                        <input type="text" name="q_{{ q.id }}_text" 
+                               class="form-control form-control-lg text-center fw-bold text-primary input-answer" 
+                               placeholder="예: 사과" autocomplete="off"
+                               onkeypress="if(event.keyCode==13){ showAnswer({{ forloop.counter }}); return false; }">
+                    </div>
+
+                    <button type="button" class="btn btn-outline-primary w-100 py-2 fw-bold" 
+                            id="btn-check-{{ forloop.counter }}" 
+                            onclick="showAnswer({{ forloop.counter }})">
+                        🔍 정답 확인하기
+                    </button>
+
+                    <div class="answer-section text-start" id="answer-box-{{ forloop.counter }}">
+                        <p class="mb-1 text-muted small">실제 정답:</p>
+                        <h3 class="text-success fw-bold mb-2">{{ q.answer_text }}</h3>
+                        <p class="text-secondary small mb-3">{{ q.explanation }}</p>
+                        
+                        <div class="d-grid gap-2">
+                            <p class="fw-bold text-center mb-1">내 점수는?</p>
+                            <div class="btn-group" role="group">
+                                <input type="radio" class="btn-check" name="q_{{ q.id }}_grade" id="g_o_{{ q.id }}" value="O" onchange="enableNext({{ forloop.counter }})">
+                                <label class="btn btn-outline-success" for="g_o_{{ q.id }}">🙆‍♂️ 정답 (O)</label>
+
+                                <input type="radio" class="btn-check" name="q_{{ q.id }}_grade" id="g_t_{{ q.id }}" value="T" onchange="enableNext({{ forloop.counter }})">
+                                <label class="btn btn-outline-warning" for="g_t_{{ q.id }}">🤔 애매 (△)</label>
+
+                                <input type="radio" class="btn-check" name="q_{{ q.id }}_grade" id="g_x_{{ q.id }}" value="X" onchange="enableNext({{ forloop.counter }})">
+                                <label class="btn btn-outline-danger" for="g_x_{{ q.id }}">🙅 오답 (X)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-secondary" onclick="prevQuestion({{ forloop.counter }})" {% if forloop.first %}disabled{% endif %}>
+                    ◀ 이전
+                </button>
+                
+                {% if not forloop.last %}
+                    <button type="button" class="btn btn-primary" id="btn-next-{{ forloop.counter }}" onclick="nextQuestion({{ forloop.counter }})" disabled>
+                        다음 문제 ▶
+                    </button>
+                {% else %}
+                    <button type="submit" class="btn btn-danger fw-bold" id="btn-submit" disabled>
+                        최종 결과 보기 💾
+                    </button>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endfor %}
+    </form>
+</div>
+
+<script>
+    const totalCount = {{ total_count }};
+    
+    // 초기화: 1번 문제 보여주기
+    document.addEventListener("DOMContentLoaded", function() {
+        showCard(1);
+    });
+
+    function showCard(num) {
+        // 모든 카드 숨김
+        document.querySelectorAll('.question-card').forEach(el => el.classList.remove('active'));
+        // 해당 번호만 표시
+        document.getElementById('q-card-' + num).classList.add('active');
+        
+        // 상단 번호 및 진행바 업데이트
+        document.getElementById('current-num').innerText = num;
+        let percent = ((num - 1) / totalCount) * 100;
+        document.getElementById('progress-bar').style.width = percent + '%';
+        
+        // 입력창에 포커스 (편의성)
+        setTimeout(() => {
+            const input = document.querySelector(`#q-card-${num} .input-answer`);
+            if(input) input.focus();
+        }, 300);
+    }
+
+    // 정답 확인 버튼 클릭 시
+    function showAnswer(num) {
+        const answerBox = document.getElementById('answer-box-' + num);
+        const checkBtn = document.getElementById('btn-check-' + num);
+        
+        // 정답 구역 보이기
+        answerBox.style.display = 'block';
+        checkBtn.style.display = 'none'; // 확인 버튼은 숨김
+    }
+
+    // O/T/X 선택 시 '다음' 버튼 활성화
+    function enableNext(num) {
+        if (num < totalCount) {
+            document.getElementById('btn-next-' + num).disabled = false;
+        } else {
+            document.getElementById('btn-submit').disabled = false;
+        }
+    }
+
+    function nextQuestion(currentNum) {
+        if (currentNum < totalCount) {
+            showCard(currentNum + 1);
+        }
+    }
+
+    function prevQuestion(currentNum) {
+        if (currentNum > 1) {
+            showCard(currentNum - 1);
+        }
+    }
+</script>
+{% endblock %}

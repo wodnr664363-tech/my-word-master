@@ -32,7 +32,14 @@
                             </span>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link btn btn-outline-secondary btn-sm text-light px-3" href="{% url 'common:logout' %}">로그아웃</a>
+                            <form id="logout-form" action="{% url 'common:logout' %}" method="post" style="display: none;">
+                                {% csrf_token %}
+                            </form>
+                            <a class="nav-link btn btn-outline-secondary btn-sm text-light px-3" 
+                               href="#" 
+                               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                               로그아웃
+                            </a>
                         </li>
                     {% else %}
                         <li class="nav-item">

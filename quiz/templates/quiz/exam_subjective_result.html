@@ -1,0 +1,41 @@
+{% extends "quiz/base.html" %}
+{% block content %}
+<div class="container mt-4" style="max-width: 800px;">
+    <h2 class="fw-bold text-danger mb-4">💯 최종 채점</h2>
+    <form action="{% url 'quiz:subjective_save' %}" method="POST">
+        {% csrf_token %}
+        {% for item in user_data %}
+        <div class="card mb-3 shadow-sm border-2">
+            <div class="card-body">
+                <h5 class="fw-bold">Q. {{ item.question.question_text }}</h5>
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <p class="mb-1 text-muted small">내가 쓴 답</p>
+                        <h5 class="fw-bold text-primary">{{ item.user_text|default:"(입력 없음)" }}</h5>
+                        <input type="hidden" name="final_text_{{ item.question.id }}" value="{{ item.user_text }}">
+                    </div>
+                    <div class="col-md-6 border-start">
+                        <p class="mb-1 text-muted small">실제 정답</p>
+                        <h5 class="fw-bold text-success">{{ item.question.answer_text }}</h5>
+                    </div>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-center">
+                    <div class="btn-group w-100" role="group">
+                        <input type="radio" class="btn-check" name="final_grade_{{ item.question.id }}" id="f_o_{{ item.question.id }}" value="O" {% if item.grade == 'O' %}checked{% endif %} required>
+                        <label class="btn btn-outline-success" for="f_o_{{ item.question.id }}">🙆‍♂️ 정답</label>
+
+                        <input type="radio" class="btn-check" name="final_grade_{{ item.question.id }}" id="f_t_{{ item.question.id }}" value="T" {% if item.grade == 'T' %}checked{% endif %}>
+                        <label class="btn btn-outline-warning" for="f_t_{{ item.question.id }}">🤔 세모</label>
+
+                        <input type="radio" class="btn-check" name="final_grade_{{ item.question.id }}" id="f_x_{{ item.question.id }}" value="X" {% if item.grade == 'X' or item.grade == 'none' %}checked{% endif %}>
+                        <label class="btn btn-outline-danger" for="f_x_{{ item.question.id }}">🙅 오답</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-danger w-100 py-3 fw-bold fs-5 shadow mt-3">결과 저장 💾</button>
+    </form>
+</div>
+{% endblock %}
