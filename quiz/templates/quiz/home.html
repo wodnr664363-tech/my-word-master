@@ -103,7 +103,7 @@
                         <button class="btn btn-outline-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">📁 선택 이동</button>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="#" onclick="moveSelectedWordbooks('main')">최상위(메인)으로 이동</a></li>
-                            {% for c in request.user.categories.all %}
+                            {% for c in request.user.category_set.all %}
                                 <li><a class="dropdown-item" href="#" onclick="moveSelectedWordbooks({{ c.id }})">{{ c.name }}</a></li>
                             {% endfor %}
                         </ul>
@@ -255,9 +255,9 @@
 </script>
 <script>
     // Drag and Drop (SortableJS)
-    document.addEventListener('DOMContentLoaded', function() {
+    (function() {
         const container = document.getElementById('wordbooks-container');
-        if (container) {
+        if (container && typeof Sortable !== 'undefined') {
             new Sortable(container, {
                 animation: 150,
                 handle: '.drag-handle',
@@ -275,7 +275,7 @@
                 }
             });
         }
-    });
+    })();
 
     function getSelectedWordbookIds() {
         return Array.from(document.querySelectorAll('.wb-checkbox:checked')).map(cb => cb.value);
