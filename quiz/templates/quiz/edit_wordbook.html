@@ -5,10 +5,19 @@
     
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h4 class="fw-bold">📝 시험지 편집</h4>
-        <div>
-            <button type="button" class="btn btn-outline-success fw-bold me-2" onclick="document.getElementById('excel-file').click();">
-                📊 엑셀로 문제 추가
+        <div class="d-flex gap-2">
+            <button type="submit" form="exam-form" class="btn btn-primary fw-bold px-4">
+                💾 저장
             </button>
+            <div class="dropdown">
+                <button class="btn btn-outline-success fw-bold dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    📊 엑셀로 문제 추가
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#" onclick="triggerExcelUpload('overwrite')">순서대로 덮어쓰기</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="triggerExcelUpload('append')">맨 뒤에 이어서 추가</a></li>
+                </ul>
+            </div>
             <input type="file" id="excel-file" accept=".xlsx, .xls, .csv" style="display:none;" onchange="handleExcelUpload(event)">
         </div>
     </div>
@@ -23,11 +32,17 @@
                         <input type="text" name="wordbook_title" class="form-control form-control-lg fw-bold border-0 border-bottom rounded-0" value="{{ wordbook.title }}" required>
                     </div>
                     <div class="col-md-6 text-end">
-                        <label class="btn btn-outline-primary fw-bold mb-0">
-                            🖼️ 새 이미지 다중 업로드
-                            <input type="file" id="id_images" accept="image/*" multiple style="display:none;" onchange="handleGlobalImageUpload(event)">
-                        </label>
-                        <div class="small text-muted mt-1">이미지를 선택하면 1번 문제부터 순서대로 적용/덮어쓰기 됩니다.</div>
+                        <div class="dropdown d-inline-block">
+                            <button class="btn btn-outline-primary fw-bold dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                🖼️ 새 이미지 다중 업로드
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" onclick="triggerImageUpload('overwrite')">1번부터 차례대로 덮어쓰기</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="triggerImageUpload('append')">맨 뒤에 이어서 새 문제로 추가</a></li>
+                            </ul>
+                        </div>
+                        <input type="file" id="id_images" accept="image/*" multiple style="display:none;" onchange="handleGlobalImageUpload(event)">
+                        <div class="small text-muted mt-1">방식을 선택하면 이미지가 자동으로 들어갑니다.</div>
                     </div>
                 </div>
             </div>
@@ -87,7 +102,8 @@
             ${data.id ? '<input type="hidden" name="question_id_' + idx + '" value="' + data.id + '">' : ''}
             <div class="card-header bg-white border-bottom-0 pt-3 pb-0 d-flex justify-content-between align-items-center">
                 <h5 class="fw-bold mb-0 idx-label">${idx + 1}번</h5>
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-3 align-items-center">
+                    <span class="drag-handle fs-5" style="cursor: grab;" title="순서 변경">↕️</span>
                     <button type="button" class="btn btn-sm btn-outline-danger border-0" onclick="deleteBlock(this)">
                         🗑️ 삭제
                     </button>
@@ -188,6 +204,19 @@
         }
     }
 
+    let excelMode = 'overwrite';
+    let imageMode = 'overwrite';
+
+    function triggerExcelUpload(mode) {
+        excelMode = mode;
+        document.getElementById('excel-file').click();
+    }
+
+    function triggerImageUpload(mode) {
+        imageMode = mode;
+        document.getElementById('id_images').click();
+    }
+
     function previewImage(input, idx) {
         const previewDiv = document.getElementById(`image-preview-${idx}`);
         if (input.files && input.files[0]) {
@@ -203,26 +232,35 @@
         const files = Array.from(event.target.files);
         if (files.length === 0) return;
         
-        // 파일 이름순 정렬
         files.sort((a, b) => a.name.localeCompare(b.name));
         
-        // 필요한 만큼 블록 생성
-        while (totalBlocks < files.length) {
-            addNewBlock(-1);
+        let startIndex = 0;
+        if (imageMode === 'append') {
+            startIndex = totalBlocks;
+            while (totalBlocks < startIndex + files.length) {
+                addNewBlock(-1);
+            }
+        } else {
+            while (totalBlocks < files.length) {
+                addNewBlock(-1);
+            }
         }
         
-        // 각 블록의 파일 인풋에 파일 할당
         const blocks = container.querySelectorAll('.question-block');
         files.forEach((file, index) => {
-            const block = blocks[index];
-            const input = block.querySelector(`input[name="image_${index}"]`);
-            if (input) {
-                const dt = new DataTransfer();
-                dt.items.add(file);
-                input.files = dt.files;
-                previewImage(input, index);
+            const blockIndex = imageMode === 'append' ? startIndex + index : index;
+            const block = blocks[blockIndex];
+            if (block) {
+                const input = block.querySelector(`input[name="image_${blockIndex}"]`);
+                if (input) {
+                    const dt = new DataTransfer();
+                    dt.items.add(file);
+                    input.files = dt.files;
+                    previewImage(input, blockIndex);
+                }
             }
         });
+        event.target.value = '';
     }
 
     async function handleExcelUpload(event) {
@@ -249,24 +287,24 @@
                 result.questions.forEach((q, i) => {
                     const isEmpty = !(q.q_text || q.opt1 || q.opt2 || q.opt3 || q.opt4 || q.opt5 || q.exp || q.ans);
                     
-                    if (i < blocks.length) {
-                        // 기존 블록이 있으면 엑셀에 내용이 있을 때만 덮어쓰기
-                        if (!isEmpty) {
-                            const block = blocks[i];
-                            block.querySelector(`textarea[name="q_text_${i}"]`).value = q.q_text;
-                            block.querySelector(`input[name="opt1_${i}"]`).value = q.opt1;
-                            block.querySelector(`input[name="opt2_${i}"]`).value = q.opt2;
-                            block.querySelector(`input[name="opt3_${i}"]`).value = q.opt3;
-                            block.querySelector(`input[name="opt4_${i}"]`).value = q.opt4;
-                            block.querySelector(`input[name="opt5_${i}"]`).value = q.opt5;
-                            const radio = block.querySelector(`input[name="answer_${i}"][value="${q.ans}"]`);
-                            if (radio) radio.checked = true;
-                            block.querySelector(`textarea[name="explanation_${i}"]`).value = q.exp;
-                        }
+                    if (excelMode === 'append') {
+                        if (!isEmpty) addNewBlock(-1, q);
                     } else {
-                        // 기존 블록보다 뒤에 있는 데이터면 내용이 있을 때만 새 블록 추가
-                        if (!isEmpty) {
-                            addNewBlock(-1, q);
+                        if (i < blocks.length) {
+                            if (!isEmpty) {
+                                const block = blocks[i];
+                                block.querySelector(`textarea[name="q_text_${i}"]`).value = q.q_text;
+                                block.querySelector(`input[name="opt1_${i}"]`).value = q.opt1;
+                                block.querySelector(`input[name="opt2_${i}"]`).value = q.opt2;
+                                block.querySelector(`input[name="opt3_${i}"]`).value = q.opt3;
+                                block.querySelector(`input[name="opt4_${i}"]`).value = q.opt4;
+                                block.querySelector(`input[name="opt5_${i}"]`).value = q.opt5;
+                                const radio = block.querySelector(`input[name="answer_${i}"][value="${q.ans}"]`);
+                                if (radio) radio.checked = true;
+                                block.querySelector(`textarea[name="explanation_${i}"]`).value = q.exp;
+                            }
+                        } else {
+                            if (!isEmpty) addNewBlock(-1, q);
                         }
                     }
                 });
@@ -286,8 +324,17 @@
         if (initialData.length > 0) {
             initialData.forEach(q => addNewBlock(-1, q));
         } else {
-            addNewBlock(-1); // 문제가 하나도 없으면 빈 블록 추가
+            addNewBlock(-1);
         }
+        
+        new Sortable(container, {
+            animation: 150,
+            handle: '.drag-handle',
+            ghostClass: 'bg-light',
+            onEnd: function (evt) {
+                reindexBlocks();
+            }
+        });
     });
 </script>
 {% endblock %}
