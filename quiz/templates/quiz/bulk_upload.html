@@ -179,6 +179,19 @@
         }
     }
 
+    let excelMode = 'overwrite';
+    let imageMode = 'overwrite';
+
+    function triggerExcelUpload(mode) {
+        excelMode = mode;
+        document.getElementById('excel-file').click();
+    }
+
+    function triggerImageUpload(mode) {
+        imageMode = mode;
+        document.getElementById('id_images').click();
+    }
+
     function previewImage(input, idx) {
         const previewDiv = document.getElementById(`image-preview-${idx}`);
         if (input.files && input.files[0]) {
