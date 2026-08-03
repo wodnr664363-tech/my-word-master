@@ -60,6 +60,8 @@ urlpatterns = [
     path('wordbook/<int:wordbook_id>/', views.wordbook_detail, name='wordbook_detail'),
     path('wordbook/<int:wordbook_id>/edit/', views.edit_wordbook, name='edit_wordbook'),
     path('wordbook/delete_bulk/', views.delete_wordbooks, name='delete_wordbooks'),
+    path('api/reorder_wordbooks/', views.reorder_wordbooks, name='reorder_wordbooks'),
+    path('api/bulk_move_wordbooks/', views.bulk_move_wordbooks, name='bulk_move_wordbooks'),
     path('wordbook/<int:wordbook_id>/delete/', views.delete_wordbook, name='delete_wordbook'), # 개별 삭제 경로도 살려둠
 
     path('exam/wordbook/<int:wordbook_id>/', views.exam_wordbook, name='exam_wordbook'),

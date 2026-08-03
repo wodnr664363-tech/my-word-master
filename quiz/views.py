@@ -1,4 +1,4 @@
-import pandas as pd
+﻿import pandas as pd
 import random
 import os
 from datetime import timedelta
@@ -103,7 +103,7 @@ def learning_home(request, category_id=None):
     if category_id:
         current_category = get_object_or_404(Category, id=category_id, user=request.user)
         categories = current_category.children.all()
-        wordbooks = current_category.wordbooks.all()
+        wordbooks = current_category.wordbooks.all().order_by('order', 'created_at')
     else:
         current_category = None
         categories = Category.objects.filter(user=request.user, parent=None)
@@ -153,7 +153,7 @@ def edit_wordbook(request, wordbook_id):
         submitted_q_ids = set()
         
         idx = 0
-        while f'answer_{idx}' in request.POST:
+        while f'q_text_{idx}' in request.POST:
             q_id_str = request.POST.get(f'question_id_{idx}', '')
             q_text = request.POST.get(f'q_text_{idx}', '')
             opt1 = request.POST.get(f'opt1_{idx}', '')
@@ -918,4 +918,54 @@ def parse_excel_api(request):
         except Exception as e:
             return JsonResponse({'status': 'error', 'message': str(e)}, status=400)
     
-    return JsonResponse({'status': 'invalid method or missing file'}, status=400)
+    return JsonResponse({'status': 'invalid method or missing file'}, status=400)
+import json
+from django.views.decorators.http import require_POST
+from django.http import JsonResponse
+
+# =========================================================
+#  12. ������ ���� ���� �� ���� �̵� (Drag & Drop / Bulk Move)
+# =========================================================
+
+@login_required(login_url='common:login')
+@require_POST
+def reorder_wordbooks(request):
+    try:
+        data = json.loads(request.body)
+        order_list = data.get('order_list', [])
+        
+        for index, wb_id in enumerate(order_list):
+            try:
+                wb = Wordbook.objects.get(id=wb_id, user=request.user)
+                wb.order = index
+                wb.save(update_fields=['order'])
+            except Wordbook.DoesNotExist:
+                pass
+                
+        return JsonResponse({'status': 'success'})
+    except Exception as e:
+        return JsonResponse({'status': 'error', 'message': str(e)})
+
+@login_required(login_url='common:login')
+@require_POST
+def bulk_move_wordbooks(request):
+    try:
+        data = json.loads(request.body)
+        wordbook_ids = data.get('wordbook_ids', [])
+        target_category_id = data.get('target_category_id')
+        
+        if not wordbook_ids:
+            return JsonResponse({'status': 'error', 'message': '���õ� �������� �����ϴ�.'})
+            
+        target_category = None
+        if target_category_id and target_category_id != 'main':
+            target_category = get_object_or_404(Category, id=target_category_id, user=request.user)
+            
+        wordbooks = Wordbook.objects.filter(id__in=wordbook_ids, user=request.user)
+        for wb in wordbooks:
+            wb.category = target_category
+            wb.save(update_fields=['category'])
+            
+        return JsonResponse({'status': 'success'})
+    except Exception as e:
+        return JsonResponse({'status': 'error', 'message': str(e)})

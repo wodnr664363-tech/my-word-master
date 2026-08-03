@@ -1,4 +1,4 @@
-{% extends "quiz/base.html" %}
+﻿{% extends "quiz/base.html" %}
 
 {% block content %}
 <div class="container mt-4" style="max-width: 900px; padding-bottom: 120px;">
@@ -114,12 +114,12 @@
             </div>
 
             {% if wordbooks %}
-                <div class="row">
+                <div class="row" id="wordbooks-container">
                 {% for wb in wordbooks %}
                     <div class="col-md-6 mb-3">
                         <div class="card shadow-sm h-100 border-0 hover-effect">
                             <div class="card-body d-flex align-items-center">
-                                <div class="me-3">
+                                <div class="me-3 d-flex align-items-center gap-2"><span class="drag-handle fs-5" style="cursor: grab;" title="순서 변경">↕️</span>
                                     <input type="checkbox" class="form-check-input wb-checkbox" name="wordbook_ids" value="{{ wb.id }}" 
                                            data-count="{{ wb.total_q }}" style="transform: scale(1.3); cursor: pointer;">
                                 </div>
@@ -213,6 +213,8 @@
             if(count > 0) {
                 bar.style.display = 'block';
                 if(btnDeleteSelected) btnDeleteSelected.style.display = 'inline-block';
+                const btnMove = document.getElementById('btn-move-selected');
+                if(btnMove) btnMove.style.display = 'inline-block';
                 const btnEdit = document.getElementById('btn-edit-selected');
                 if(btnEdit) {
                     if (count === 1) {
@@ -224,6 +226,8 @@
             } else {
                 bar.style.display = 'none';
                 if(btnDeleteSelected) btnDeleteSelected.style.display = 'none';
+                const btnMove = document.getElementById('btn-move-selected');
+                if(btnMove) btnMove.style.display = 'none';
                 const btnEdit = document.getElementById('btn-edit-selected');
                 if(btnEdit) btnEdit.style.display = 'none';
             }
@@ -248,3 +252,58 @@
     }
 </script>
 {% endblock %}
+<script>
+    // Drag and Drop (SortableJS)
+    document.addEventListener('DOMContentLoaded', function() {
+        const container = document.getElementById('wordbooks-container');
+        if (container) {
+            new Sortable(container, {
+                animation: 150,
+                handle: '.drag-handle',
+                ghostClass: 'bg-light',
+                onEnd: function (evt) {
+                    const orderList = Array.from(container.querySelectorAll('.wb-checkbox')).map(cb => cb.value);
+                    fetch('/quiz/api/reorder_wordbooks/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': '{{ csrf_token }}'
+                        },
+                        body: JSON.stringify({ order_list: orderList })
+                    });
+                }
+            });
+        }
+    });
+
+    function getSelectedWordbookIds() {
+        return Array.from(document.querySelectorAll('.wb-checkbox:checked')).map(cb => cb.value);
+    }
+
+    function deleteSelectedWordbooks() {
+        if (!confirm('선택한 시험지들을 정말 삭제하시겠습니까?')) return;
+        const form = document.getElementById('main-form');
+        form.action = "{% url 'quiz:delete_wordbooks' %}";
+        form.submit();
+    }
+
+    function moveSelectedWordbooks(categoryId) {
+        if (!confirm('선택한 시험지들을 해당 폴더로 이동하시겠습니까?')) return;
+        
+        const ids = getSelectedWordbookIds();
+        fetch('/quiz/api/bulk_move_wordbooks/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ wordbook_ids: ids, target_category_id: categoryId })
+        }).then(r => r.json()).then(res => {
+            if(res.status === 'success') {
+                location.reload();
+            } else {
+                alert(res.message);
+            }
+        });
+    }
+</script>
