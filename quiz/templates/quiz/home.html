@@ -1,4 +1,4 @@
-﻿{% extends "quiz/base.html" %}
+{% extends "quiz/base.html" %}
 
 {% block content %}
 <div class="container mt-4" style="max-width: 900px; padding-bottom: 120px;">
@@ -98,14 +98,16 @@
                             onclick="editSelectedWordbook()">
                         ✏️ 선택 수정
                     </button>
-                    <button type="submit" 
-                            class="btn btn-outline-danger btn-sm" 
-                            id="btn-delete-selected" 
-                            style="display: none;"
-                            formaction="{% url 'quiz:delete_wordbooks' %}"
-                            onclick="return confirm('선택한 시험지들을 정말 삭제하시겠습니까?');">
-                        🗑️ 선택 삭제
-                    </button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="btn-delete-selected" style="display: none;" onclick="deleteSelectedWordbooks()">🗑️ 선택 삭제</button>
+                    <div class="dropdown d-inline-block" id="btn-move-selected" style="display: none;">
+                        <button class="btn btn-outline-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">📁 선택 이동</button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="moveSelectedWordbooks('main')">최상위(메인)으로 이동</a></li>
+                            {% for c in request.user.categories.all %}
+                                <li><a class="dropdown-item" href="#" onclick="moveSelectedWordbooks({{ c.id }})">{{ c.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
 
                     <a href="{% url 'quiz:bulk_upload_questions' current_category.id %}" class="btn btn-dark btn-sm shadow-sm">
                         + 새 시험지 만들기 (이미지)
