@@ -128,3 +128,7 @@ LOGIN_REDIRECT_URL = '/'
 
 # 로그아웃 후 로그인 페이지로 이동
 LOGOUT_REDIRECT_URL = 'common:login'
+# Increase limits for bulk uploading exams (e.g. 100+ questions at once)
+DATA_UPLOAD_MAX_NUMBER_FILES = 1000      # Default is 100
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 10000    # Default is 1000
+DATA_UPLOAD_MAX_MEMORY_SIZE = 52428800   # 50MB (Default is 2.5MB)
