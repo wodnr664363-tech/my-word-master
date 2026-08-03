@@ -207,7 +207,8 @@
         const files = Array.from(event.target.files);
         if (files.length === 0) return;
         
-        files.sort((a, b) => a.name.localeCompare(b.name));
+        // 자연스러운 숫자 정렬 (94.png가 130.png보다 먼저 오도록)
+        files.sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric: true, sensitivity: 'base'}));
         
         let startIndex = 0;
         if (imageMode === 'append') {
@@ -296,7 +297,16 @@
     }
 
     document.addEventListener("DOMContentLoaded", function() {
-        addNewBlock(-1); // 초기 블록 1개 생성
+        if (totalBlocks === 0) addNewBlock(-1);
+        
+        new Sortable(container, {
+            animation: 150,
+            handle: '.drag-handle',
+            ghostClass: 'bg-light',
+            onEnd: function (evt) {
+                reindexBlocks();
+            }
+        });
     });
 </script>
 {% endblock %}
