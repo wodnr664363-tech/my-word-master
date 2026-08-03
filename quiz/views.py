@@ -1,4 +1,4 @@
-﻿import pandas as pd
+import pandas as pd
 import random
 import os
 from datetime import timedelta
@@ -450,7 +450,7 @@ def exam_wordbook(request, wordbook_id):
     """ 단어장 전체 시험 (객관식) """
     wordbook = get_object_or_404(Wordbook, id=wordbook_id, user=request.user)
     questions = list(wordbook.questions.all())
-    if not questions: return redirect('quiz:wordbook_detail', wordbook_id=wordbook.id)
+    if not questions: return redirect('quiz:edit_wordbook', wordbook_id=wordbook.id)
     return render(request, 'quiz/exam.html', {'category': wordbook.title, 'questions': questions})
 
 @login_required(login_url='common:login')
@@ -753,7 +753,7 @@ def bulk_upload_questions(request, category_id):
         wordbook = Wordbook.objects.create(category=category, user=request.user, title=title)
         
         idx = 0
-        while f'answer_{idx}' in request.POST:
+        while f'q_text_{idx}' in request.POST:
             q_text = request.POST.get(f'q_text_{idx}', '')
             opt1 = request.POST.get(f'opt1_{idx}', '')
             opt2 = request.POST.get(f'opt2_{idx}', '')
