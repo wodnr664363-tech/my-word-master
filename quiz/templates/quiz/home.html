@@ -102,7 +102,6 @@
                     <div class="dropdown" id="btn-move-selected" style="display: none;">
                         <button class="btn btn-outline-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">📁 선택 이동</button>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#" onclick="moveSelectedWordbooks('main')">최상위(메인)으로 이동</a></li>
                             {% for c in request.user.category_set.all %}
                                 <li><a class="dropdown-item" href="#" onclick="moveSelectedWordbooks({{ c.id }})">{{ c.name }}</a></li>
                             {% endfor %}
