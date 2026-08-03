@@ -150,6 +150,7 @@ def edit_wordbook(request, wordbook_id):
             wordbook.title = new_title
             wordbook.save()
             
+        existing_q_ids = list(wordbook.questions.values_list('id', flat=True))
         submitted_q_ids = set()
         
         idx = 0
@@ -200,9 +201,9 @@ def edit_wordbook(request, wordbook_id):
             idx += 1
             
         # Delete questions that were removed in UI
-        for q in wordbook.questions.all():
-            if q.id not in submitted_q_ids:
-                q.delete()
+        for q_id in existing_q_ids:
+            if q_id not in submitted_q_ids:
+                Question.objects.filter(id=q_id).delete()
                 
         return redirect('quiz:category_view', category_id=wordbook.category.id)
         
@@ -752,6 +753,7 @@ def bulk_upload_questions(request, category_id):
         title = request.POST.get('title', '새 시험지')
         wordbook = Wordbook.objects.create(category=category, user=request.user, title=title)
         
+        print("POST KEYS:", request.POST.keys())
         idx = 0
         while f'q_text_{idx}' in request.POST:
             q_text = request.POST.get(f'q_text_{idx}', '')
@@ -969,3 +971,4 @@ def bulk_move_wordbooks(request):
         return JsonResponse({'status': 'success'})
     except Exception as e:
         return JsonResponse({'status': 'error', 'message': str(e)})
+#
