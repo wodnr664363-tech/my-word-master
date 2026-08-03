@@ -10,13 +10,13 @@
                     <li class="breadcrumb-item"><a href="{% url 'quiz:index' %}" class="text-decoration-none text-muted">메인</a></li>
                     
                     {% if current_category %}
-                        <li class="breadcrumb-item"><a href="{% url 'quiz:learning_home' %}" class="text-decoration-none text-muted">단어 암기</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'quiz:learning_home' %}" class="text-decoration-none text-muted">시험지 모음</a></li>
                         {% if current_category.parent %}
                             <li class="breadcrumb-item text-muted">...</li> 
                         {% endif %}
                         <li class="breadcrumb-item active fw-bold" aria-current="page">{{ current_category.name }}</li>
                     {% else %}
-                        <li class="breadcrumb-item active fw-bold" aria-current="page">단어 암기</li>
+                        <li class="breadcrumb-item active fw-bold" aria-current="page">시험지 모음</li>
                     {% endif %}
                 </ol>
             </nav>
@@ -24,7 +24,7 @@
                 {% if current_category %}
                     📂 {{ current_category.name }}
                 {% else %}
-                    📚 단어 암기 (문제 풀기)
+                    📚 시험지 모음 (문제 풀기)
                 {% endif %}
             </h2>
         </div>
@@ -72,7 +72,7 @@
                     </div>
                 </div>
                 <div style="z-index: 2;">
-                    <form action="{% url 'quiz:delete_category' cat.id %}" method="post" onsubmit="return confirm('폴더와 내부의 모든 단어장이 삭제됩니다. 계속하시겠습니까?');">
+                    <form action="{% url 'quiz:delete_category' cat.id %}" method="post" onsubmit="return confirm('폴더와 내부의 모든 시험지가 삭제됩니다. 계속하시겠습니까?');">
                         {% csrf_token %}
                         <button class="btn btn-sm text-danger border-0">🗑️</button>
                     </form>
@@ -89,19 +89,26 @@
             {% csrf_token %}
 
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h4 class="fw-bold mb-0">📒 단어장 목록</h4>
+                <h4 class="fw-bold mb-0">📒 시험지 목록</h4>
                 <div class="d-flex gap-2">
+                    <button type="button" 
+                            class="btn btn-outline-primary btn-sm" 
+                            id="btn-edit-selected" 
+                            style="display: none;"
+                            onclick="editSelectedWordbook()">
+                        ✏️ 선택 수정
+                    </button>
                     <button type="submit" 
                             class="btn btn-outline-danger btn-sm" 
                             id="btn-delete-selected" 
                             style="display: none;"
                             formaction="{% url 'quiz:delete_wordbooks' %}"
-                            onclick="return confirm('선택한 단어장들을 정말 삭제하시겠습니까?');">
+                            onclick="return confirm('선택한 시험지들을 정말 삭제하시겠습니까?');">
                         🗑️ 선택 삭제
                     </button>
 
-                    <a href="{% url 'quiz:create_wordbook' current_category.id %}" class="btn btn-dark btn-sm shadow-sm">
-                        + 새 단어장 만들기 (Excel)
+                    <a href="{% url 'quiz:bulk_upload_questions' current_category.id %}" class="btn btn-dark btn-sm shadow-sm">
+                        + 새 시험지 만들기 (이미지)
                     </a>
                 </div>
             </div>
@@ -119,15 +126,9 @@
                                 
                                 <div class="flex-grow-1">
                                     <div class="d-flex justify-content-between align-items-center">
-                                        <a href="{% url 'quiz:wordbook_detail' wb.id %}" class="text-decoration-none text-dark fw-bold fs-5">
+                                        <a href="{% url 'quiz:exam_wordbook' wb.id %}" class="text-decoration-none text-dark fw-bold fs-5 wb-title">
                                             {{ wb.title }}
                                         </a>
-                                        
-                                        {% if wb.total_q > 0 %}
-                                            <a href="{% url 'quiz:exam_wordbook' wb.id %}" class="btn btn-sm btn-light text-primary rounded-circle border shadow-sm" title="이 단어장 바로 시험보기">
-                                                ▶
-                                            </a>
-                                        {% endif %}
                                     </div>
                                     <div class="text-muted small mt-1">
                                         문제수: {{ wb.total_q }}개 | 진행률: {{ wb.pct_progress }}%
@@ -145,8 +146,8 @@
                 </div>
             {% else %}
                 <div class="text-center py-5 bg-light rounded border">
-                    <p class="text-muted mb-2">등록된 단어장이 없습니다.</p>
-                    <p class="small">우측 상단의 <strong>[+ 새 단어장 만들기]</strong> 버튼을 눌러 엑셀 파일을 업로드하세요.</p>
+                    <p class="text-muted mb-2">등록된 시험지가 없습니다.</p>
+                    <p class="small">우측 상단의 <strong>[+ 새 시험지 만들기]</strong> 버튼을 눌러 이미지를 업로드하세요.</p>
                 </div>
             {% endif %}
 
@@ -166,12 +167,17 @@
                             <input type="number" name="limit" id="limit-input" class="form-control text-center fw-bold" value="10" min="1">
                         </div>
 
+                        <div class="btn-group me-3" role="group">
+                            <input type="radio" class="btn-check" name="order_mode" id="order-seq" value="seq" autocomplete="off" checked>
+                            <label class="btn btn-outline-secondary fw-bold" for="order-seq">순서대로</label>
+
+                            <input type="radio" class="btn-check" name="order_mode" id="order-rand" value="rand" autocomplete="off">
+                            <label class="btn btn-outline-secondary fw-bold" for="order-rand">랜덤섞기</label>
+                        </div>
+
                         <div class="d-flex gap-2">
-                            <button type="submit" formaction="{% url 'quiz:exam_multi' %}" class="btn btn-primary fw-bold text-nowrap">
-                                📝 객관식
-                            </button>
-                            <button type="submit" formaction="{% url 'quiz:exam_subjective_multi' %}" class="btn btn-success fw-bold text-nowrap">
-                                ✍️ 주관식
+                            <button type="submit" formaction="{% url 'quiz:exam_multi' %}" class="btn btn-primary fw-bold text-nowrap px-4">
+                                📝 객관식 모의고사 시작
                             </button>
                         </div>
                     </div>
@@ -207,9 +213,19 @@
             if(count > 0) {
                 bar.style.display = 'block';
                 if(btnDeleteSelected) btnDeleteSelected.style.display = 'inline-block';
+                const btnEdit = document.getElementById('btn-edit-selected');
+                if(btnEdit) {
+                    if (count === 1) {
+                        btnEdit.style.display = 'inline-block';
+                    } else {
+                        btnEdit.style.display = 'none';
+                    }
+                }
             } else {
                 bar.style.display = 'none';
                 if(btnDeleteSelected) btnDeleteSelected.style.display = 'none';
+                const btnEdit = document.getElementById('btn-edit-selected');
+                if(btnEdit) btnEdit.style.display = 'none';
             }
 
             selCountSpan.innerText = count;
@@ -220,5 +236,15 @@
             if(parseInt(limitInput.value) > totalQ) limitInput.value = totalQ;
         });
     });
+    
+    function editSelectedWordbook() {
+        const checked = document.querySelectorAll('.wb-checkbox:checked');
+        if (checked.length !== 1) {
+            alert("수정할 시험지를 하나만 선택해주세요.");
+            return;
+        }
+        const wbId = checked[0].value;
+        window.location.href = `/quiz/wordbook/${wbId}/edit/`;
+    }
 </script>
 {% endblock %}

@@ -10,23 +10,17 @@
 
     <ul class="list-unstyled ms-4 border-start ps-3 mt-1">
         {% for wb in category.wordbook_list %}
-        <li class="mb-1">
-            <div class="form-check">
-                {% if wb.review_count > 0 %}
+            {% if wb.review_count > 0 %}
+            <li class="mb-1">
+                <div class="form-check">
                     <input class="form-check-input item-checkbox" type="checkbox" name="selected_items" value="wb_{{ wb.id }}" id="wb_{{ wb.id }}">
                     <label class="form-check-label" for="wb_{{ wb.id }}">
                         📕 {{ wb.title }} 
                         <span class="text-danger fw-bold ms-1">({{ wb.review_count }}개)</span>
                     </label>
-                {% else %}
-                    <input class="form-check-input" type="checkbox" disabled>
-                    <label class="form-check-label text-muted text-decoration-line-through" style="opacity: 0.7;">
-                        📕 {{ wb.title }} 
-                        <span class="badge bg-success rounded-pill ms-1">완벽! ✨</span>
-                    </label>
-                {% endif %}
-            </div>
-        </li>
+                </div>
+            </li>
+            {% endif %}
         {% endfor %}
 
         {% for child in category.children.all %}

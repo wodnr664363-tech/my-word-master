@@ -1,0 +1,123 @@
+{% extends "quiz/base.html" %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 1000px; padding-bottom: 120px;">
+    
+    <div class="d-flex justify-content-between align-items-end border-bottom pb-3 mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2">
+                    <li class="breadcrumb-item"><a href="{% url 'quiz:index' %}" class="text-decoration-none text-muted">메인</a></li>
+                    <li class="breadcrumb-item active fw-bold" aria-current="page">북마크 폴더</li>
+                </ol>
+            </nav>
+            <h2 class="fw-bold text-dark mb-1">
+                🔖 북마크 폴더 <span class="text-muted fs-4 ms-2">{{ folders|length }}</span>
+            </h2>
+            <p class="text-muted mb-0">북마크한 문제를 폴더별로 모아 복습하세요.</p>
+        </div>
+        
+        <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="alert('순서 편집 기능은 준비 중입니다.')">
+                ↑↓ 순서 편집
+            </button>
+        </div>
+    </div>
+
+    <div class="d-flex mb-4">
+        <input type="text" class="form-control me-3 shadow-sm bg-light" placeholder="🔍 폴더 이름으로 검색" style="max-width: 300px; border-radius: 20px;">
+        <button class="btn btn-dark fw-bold rounded-pill px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#createFolderModal">
+            + 폴더 만들기
+        </button>
+    </div>
+
+    {% if folders %}
+        <div class="row g-4">
+        {% for folder in folders %}
+            <div class="col-md-4 col-sm-6">
+                <div class="card h-100 shadow-sm border-0 hover-card position-relative" style="border-radius: 15px;" onclick="location.href='{% url 'quiz:exam_bookmark_folder' folder.id %}'">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="text-primary fs-3 bg-primary bg-opacity-10 rounded p-2 lh-1">
+                                📁
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-link text-muted p-0 text-decoration-none position-relative z-3" data-bs-toggle="dropdown" onclick="event.stopPropagation()">•••</button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                    <li><a class="dropdown-item text-danger" href="#">삭제</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <h5 class="card-title fw-bold text-dark mb-auto">{{ folder.name }}</h5>
+                        
+                        <div class="d-flex justify-content-between align-items-end mt-4">
+                            <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill">
+                                🔖 {{ folder.q_count }}문제
+                            </span>
+                            <small class="text-muted" style="font-size: 0.75rem;">업데이트 {{ folder.updated_at|date:"Y.m.d" }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5 bg-light rounded border mt-4">
+            <div class="fs-1 mb-3">📁</div>
+            <h5 class="fw-bold text-muted mb-2">아직 만들어진 북마크 폴더가 없습니다.</h5>
+            <p class="small text-muted">문제를 풀면서 북마크를 추가하거나 새 폴더를 만들어 보세요.</p>
+        </div>
+    {% endif %}
+</div>
+
+<!-- 폴더 생성 모달 -->
+<div class="modal fade" id="createFolderModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg" style="border-radius: 1rem;">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold">북마크 폴더 만들기</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label small text-muted">북마크 폴더 이름</label>
+        <input type="text" id="new-folder-name" class="form-control form-control-lg bg-light" placeholder="폴더 이름을 입력하세요.">
+      </div>
+      <div class="modal-footer border-0 pt-0 d-flex gap-2">
+        <button type="button" class="btn btn-outline-secondary flex-grow-1" data-bs-dismiss="modal">취소</button>
+        <button type="button" class="btn btn-dark flex-grow-1" onclick="createFolder()">만들기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+    .hover-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .hover-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; cursor: pointer; }
+</style>
+
+<script>
+    function createFolder() {
+        const nameInput = document.getElementById('new-folder-name');
+        const name = nameInput.value.trim();
+        if(!name) { alert('이름을 입력해주세요.'); return; }
+
+        fetch("{% url 'quiz:create_bookmark_folder' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ name: name })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.status === 'success') {
+                location.reload(); // 폴더 생성 후 페이지 새로고침
+            } else {
+                alert(data.message);
+            }
+        });
+    }
+</script>
+{% endblock %}

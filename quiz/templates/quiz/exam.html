@@ -12,98 +12,145 @@
         .option-label:hover { background-color: #f8f9fa; }
         .correct-answer { background-color: #d1e7dd !important; border-color: #badbcc !important; color: #0f5132 !important; }
         .wrong-answer { background-color: #f8d7da !important; border-color: #f5c6cb !important; color: #842029 !important; }
+        
+        .bookmark-btn { cursor: pointer; font-size: 1.5rem; color: #ccc; transition: color 0.2s; }
+        .bookmark-btn:hover { color: #f39c12; }
+        .bookmark-btn.active { color: #f1c40f; }
     </style>
 </head>
 <body class="bg-light">
 
-<div class="container mt-5" style="max-width: 800px;">
+<div class="container mt-5" style="max-width: 900px; padding-bottom: 100px;">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="text-secondary">📖 {{ category }} (학습 모드)</h4>
-        <span class="badge bg-secondary" id="progress-text">1 / {{ questions|length }}</span>
+        <h4 class="text-secondary fw-bold mb-0">📖 {{ category }} (학습 모드)</h4>
+        <div class="d-flex align-items-center gap-3">
+            <span class="badge bg-secondary fs-6" id="progress-text">1 / {{ questions|length }}</span>
+            <button type="button" class="btn btn-sm btn-outline-danger fw-bold" onclick="endExamEarly()">
+                시험 종료
+            </button>
+        </div>
     </div>
-    <div class="progress mb-4" style="height: 10px;">
+    <div class="progress mb-4" style="height: 12px; border-radius: 10px;">
         <div class="progress-bar bg-success" id="progress-bar" role="progressbar" style="width: 0%"></div>
     </div>
 
     <form method="post" action="{% url 'quiz:result' %}" id="quiz-form">
         {% csrf_token %}
+        <input type="hidden" name="exam_title" value="{{ category }}">
+        <input type="hidden" name="all_question_ids" value="{% for q in questions %}{{ q.id }}{% if not forloop.last %},{% endif %}{% endfor %}">
         
         {% for q in questions %}
-        <div class="card shadow-sm question-card" 
+        <div class="card shadow border-0 question-card" 
              id="card-{{ forloop.counter0 }}" 
              data-index="{{ forloop.counter0 }}"
              data-correct="{{ q.answer }}"> 
             
-            <div class="card-body p-5">
-                <span class="badge bg-warning text-dark mb-2">Q{{ forloop.counter }}</span>
-                
-                <div class="d-flex align-items-center justify-content-between mb-4">
-                    <h3 class="card-title fw-bold mb-0" style="line-height: 1.5;">{{ q.question_text }}</h3>
-                    <button type="button" onclick="speak('{{ q.question_text }}')" class="btn btn-outline-primary rounded-circle shadow-sm ms-3" style="width: 50px; height: 50px;">🔊</button>
-                </div>
-                
-                {% if q.additional_info %}
-                <div class="accordion mb-4" id="accordion-{{ forloop.counter0 }}">
-                    <div class="accordion-item border-warning">
-                        <h2 class="accordion-header" id="heading-{{ forloop.counter0 }}">
-                            <button class="accordion-button" type="button" data-bs-toggle="collapse" 
-                                    data-bs-target="#collapse-{{ forloop.counter0 }}">
-                                💡 <strong>관련 어휘 / 힌트</strong>
-                            </button>
-                        </h2>
-                        <div id="collapse-{{ forloop.counter0 }}" class="accordion-collapse collapse show" 
-                             data-bs-parent="#accordion-{{ forloop.counter0 }}">
-                            <div class="accordion-body bg-light text-dark text-start">
-                                {{ q.additional_info|linebreaks }}
-                            </div>
-                        </div>
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill">Q{{ forloop.counter }}</span>
+                    <!-- 북마크 기능 (Dropdown) -->
+                    <div class="dropdown">
+                        <i class="bookmark-btn dropdown-toggle" id="bookmark-icon-{{ q.id }}" data-bs-toggle="dropdown" aria-expanded="false" onclick="fetchFolders({{ q.id }})" title="북마크 추가/수정" style="font-style: normal; cursor: pointer; font-size: 1.5rem; color: #ccc;">🔖</i>
+                        <ul class="dropdown-menu dropdown-menu-end p-2 shadow-lg" style="width: 280px; max-height: 400px; overflow-y: auto;" id="folder-list-{{ q.id }}">
+                            <!-- AJAX content will be loaded here -->
+                            <li><div class="text-center my-3"><div class="spinner-border spinner-border-sm text-primary"></div></div></li>
+                        </ul>
                     </div>
                 </div>
+                
+                {% if q.question_text %}
+                    <h4 class="card-title fw-bold mb-4" style="line-height: 1.6;">{{ q.question_text }}</h4>
                 {% endif %}
 
+                {% if q.image %}
+                    <div class="text-center mb-4">
+                        <div class="drawing-toolbar d-inline-flex gap-2 mb-2 p-2 bg-white rounded shadow-sm border" style="justify-content:center;">
+                            <button type="button" class="btn btn-sm btn-outline-dark" onclick="setTool({{ forloop.counter0 }}, 'pen', 'black')" title="검은 펜">✒️</button>
+                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="setTool({{ forloop.counter0 }}, 'pen', 'red')" title="빨간 펜">✒️</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="setTool({{ forloop.counter0 }}, 'pen', 'blue')" title="파란 펜">✒️</button>
+                            <button type="button" class="btn btn-sm btn-outline-warning" onclick="setTool({{ forloop.counter0 }}, 'highlighter', 'yellow')" title="형광펜">🖍️</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="setTool({{ forloop.counter0 }}, 'eraser', null)" title="지우개">🧹</button>
+                            <button type="button" class="btn btn-sm btn-danger" onclick="clearCanvas({{ forloop.counter0 }})" title="전체 지우기">🗑️</button>
+                        </div>
+                        <br>
+                        <div class="position-relative d-inline-block">
+                            <img src="{{ q.image.url }}" id="img-{{ forloop.counter0 }}" class="img-fluid border rounded shadow-sm" alt="문제 이미지" style="max-height: 600px;" onload="initCanvas({{ forloop.counter0 }})">
+                            <canvas id="canvas-{{ forloop.counter0 }}" class="position-absolute top-0 start-0 w-100 h-100" style="touch-action: none; cursor: crosshair;"></canvas>
+                        </div>
+                    </div>
+                {% endif %}
+                
                 <div class="list-group" id="options-group-{{ forloop.counter0 }}">
                     <label class="list-group-item option-label p-3 mb-2 border rounded" id="label-{{ forloop.counter0 }}-1">
-                        <input class="form-check-input me-2" type="radio" name="question_{{ q.id }}" value="1">
-                        <span class="fw-bold me-2">[1]</span> {{ q.option1 }}
+                        <input class="form-check-input me-3 form-check-input-lg" style="transform: scale(1.3);" type="radio" name="question_{{ q.id }}" value="1">
+                        <span class="fw-bold me-2 text-muted">①</span> {{ q.option1 }}
                     </label>
                     <label class="list-group-item option-label p-3 mb-2 border rounded" id="label-{{ forloop.counter0 }}-2">
-                        <input class="form-check-input me-2" type="radio" name="question_{{ q.id }}" value="2">
-                        <span class="fw-bold me-2">[2]</span> {{ q.option2 }}
+                        <input class="form-check-input me-3 form-check-input-lg" style="transform: scale(1.3);" type="radio" name="question_{{ q.id }}" value="2">
+                        <span class="fw-bold me-2 text-muted">②</span> {{ q.option2 }}
                     </label>
                     <label class="list-group-item option-label p-3 mb-2 border rounded" id="label-{{ forloop.counter0 }}-3">
-                        <input class="form-check-input me-2" type="radio" name="question_{{ q.id }}" value="3">
-                        <span class="fw-bold me-2">[3]</span> {{ q.option3 }}
+                        <input class="form-check-input me-3 form-check-input-lg" style="transform: scale(1.3);" type="radio" name="question_{{ q.id }}" value="3">
+                        <span class="fw-bold me-2 text-muted">③</span> {{ q.option3 }}
                     </label>
                     <label class="list-group-item option-label p-3 mb-2 border rounded" id="label-{{ forloop.counter0 }}-4">
-                        <input class="form-check-input me-2" type="radio" name="question_{{ q.id }}" value="4">
-                        <span class="fw-bold me-2">[4]</span> {{ q.option4 }}
+                        <input class="form-check-input me-3 form-check-input-lg" style="transform: scale(1.3);" type="radio" name="question_{{ q.id }}" value="4">
+                        <span class="fw-bold me-2 text-muted">④</span> {{ q.option4 }}
+                    </label>
+                    <label class="list-group-item option-label p-3 mb-2 border rounded" id="label-{{ forloop.counter0 }}-5">
+                        <input class="form-check-input me-3 form-check-input-lg" style="transform: scale(1.3);" type="radio" name="question_{{ q.id }}" value="5">
+                        <span class="fw-bold me-2 text-muted">⑤</span> {{ q.option5 }}
                     </label>
                 </div>
 
-                <div class="mt-4 p-3 bg-white border rounded shadow-sm explanation-box" id="explanation-{{ forloop.counter0 }}" style="display: none;">
-                    <h5 class="text-success fw-bold">✅ 정답 및 해설</h5>
-                    <hr>
-                    <p><strong>정답:</strong> <span class="text-primary fw-bold">{{ q.answer }}번</span></p>
-                    <p><strong>해설:</strong> {{ q.explanation|default:"해설이 없습니다." }}</p>
+                <div class="mt-4 p-4 bg-light border border-success rounded shadow-sm explanation-box" id="explanation-{{ forloop.counter0 }}" style="display: none;">
+                    <h5 class="text-success fw-bold mb-3"><i class="bi bi-check-circle-fill"></i> 정답 및 해설</h5>
+                    <p class="fs-5"><strong>정답:</strong> <span class="text-primary fw-bold">{{ q.answer }}번</span></p>
+                    <p class="mb-0"><strong>해설:</strong> {{ q.explanation|default:"해설이 없습니다."|linebreaks }}</p>
+                    {% if q.explanation_image %}
+                        <div class="text-center mt-3">
+                            <img src="{{ q.explanation_image.url }}" class="img-fluid rounded border" alt="해설 이미지">
+                        </div>
+                    {% endif %}
                 </div>
             </div>
             
-            <div class="card-footer bg-white p-3 d-flex justify-content-between align-items-center">
-                <small class="text-muted d-none d-md-block">단축키: <strong>1~4</strong> / <strong>Enter</strong> (정답/닫기) / <strong>+</strong> (다음)</small>
-                <div class="w-100 text-end">
-                    <button type="button" class="btn btn-outline-secondary me-2" onclick="prevQuestion()">◀ 이전</button>
-                    <button type="button" class="btn btn-outline-primary me-2" onclick="checkAnswer()">정답 확인 (Enter)</button>
-                    <button type="button" class="btn btn-primary" id="next-btn-{{ forloop.counter0 }}" onclick="nextQuestion()">다음 ▶</button>
+            <div class="card-footer bg-white p-3 d-flex justify-content-between align-items-center border-top">
+                <small class="text-muted d-none d-md-block">단축키: <strong>1~5</strong> / <strong>Enter</strong> (정답/닫기) / <strong>방향키</strong></small>
+                <div class="text-end ms-auto">
+                    <button type="button" class="btn btn-outline-secondary me-2 px-4 fw-bold" onclick="prevQuestion()">◀ 이전</button>
+                    <button type="button" class="btn btn-outline-primary me-2 fw-bold" onclick="checkAnswer()">정답 확인 (Enter)</button>
+                    <button type="button" class="btn btn-primary px-4 fw-bold" id="next-btn-{{ forloop.counter0 }}" onclick="nextQuestion()">다음 ▶</button>
                 </div>
             </div>
         </div>
         {% endfor %}
 
-        <div class="fixed-bottom p-3 bg-dark text-white text-center" id="submit-section" style="display: none;">
-            <span>모든 문제를 확인했습니다.</span>
-            <button type="submit" class="btn btn-success ms-3 fw-bold">최종 제출 💾</button>
+        <div class="fixed-bottom p-4 bg-dark text-white text-center shadow-lg" id="submit-section" style="display: none; z-index: 1000;">
+            <span class="fs-5 me-3">모든 문제를 풀었습니다! 수고하셨습니다.</span>
+            <button type="submit" class="btn btn-success btn-lg fw-bold px-5 rounded-pill shadow">최종 제출 💾</button>
         </div>
     </form>
+</div>
+
+<!-- 폴더 생성 모달 -->
+<div class="modal fade" id="createFolderModal" tabindex="-1" aria-labelledby="createFolderModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg" style="border-radius: 1rem;">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold" id="createFolderModalLabel">북마크 폴더 만들기</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label small text-muted">북마크 폴더 이름</label>
+        <input type="text" id="new-folder-name" class="form-control form-control-lg bg-light" placeholder="폴더 이름을 입력하세요.">
+      </div>
+      <div class="modal-footer border-0 pt-0 d-flex gap-2">
+        <button type="button" class="btn btn-outline-secondary flex-grow-1" data-bs-dismiss="modal">취소</button>
+        <button type="button" class="btn btn-dark flex-grow-1" onclick="createFolder()">만들기</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -115,18 +162,13 @@
     const progressText = document.getElementById('progress-text');
     const submitSection = document.getElementById('submit-section');
 
-    function speak(text) {
-        if(!window.speechSynthesis) return;
-        const msg = new SpeechSynthesisUtterance(text);
-        msg.lang = 'en-US';
-        msg.rate = 1.0;
-        window.speechSynthesis.speak(msg);
-    }
-
     function showQuestion(idx) {
         cards.forEach(card => card.classList.remove('active'));
         cards[idx].classList.add('active');
         
+        // 해당 문제의 캔버스 초기화 (최초 1회만 실행됨)
+        setTimeout(() => { initCanvas(idx); }, 50);
+
         const progress = ((idx + 1) / totalQuestions) * 100;
         progressBar.style.width = progress + '%';
         progressText.innerText = (idx + 1) + " / " + totalQuestions;
@@ -140,15 +182,14 @@
         } else {
             submitSection.style.display = 'none';
         }
+        window.scrollTo(0, 0); // 새 문제 나오면 맨 위로 스크롤
     }
 
-    // [수정됨] 정답 확인 (토글 기능 추가)
     function checkAnswer() {
         const currentCard = cards[currentIdx];
         const correctAns = currentCard.getAttribute('data-correct'); 
         const explanationBox = document.getElementById(`explanation-${currentIdx}`);
         
-        // 1. 닫혀있으면 -> 연다 (기존 로직)
         if (explanationBox.style.display === 'none' || explanationBox.style.display === '') {
             explanationBox.style.display = 'block';
             
@@ -165,9 +206,7 @@
                 const wrongLabel = document.getElementById(`label-${currentIdx}-${userVal}`);
                 if(wrongLabel) wrongLabel.classList.add('wrong-answer');
             }
-        } 
-        // 2. 열려있으면 -> 닫는다 (토글)
-        else {
+        } else {
             explanationBox.style.display = 'none';
         }
     }
@@ -185,31 +224,287 @@
     function prevQuestion() {
         if (currentIdx > 0) showQuestion(currentIdx - 1);
     }
+    
+    function endExamEarly() {
+        if (confirm("시험을 정말 종료하시겠습니까? (풀지 않은 문제는 오답 처리됩니다)")) {
+            document.getElementById('quiz-form').submit();
+        }
+    }
 
+    // --- 북마크 폴더 로직 ---
+    let currentBookmarkQId = null;
+
+    function fetchFolders(qId) {
+        currentBookmarkQId = qId;
+        const listEl = document.getElementById(`folder-list-${qId}`);
+        
+        fetch(`{% url 'quiz:get_bookmark_folders' %}?question_id=${qId}`)
+        .then(res => res.json())
+        .then(data => {
+            let html = `<li><h6 class="dropdown-header fw-bold text-dark fs-6">북마크 폴더 <span class="fw-normal text-muted" style="font-size:0.8rem;">(여러 폴더 선택 가능)</span></h6></li>`;
+            
+            if (data.folders.length > 0) {
+                data.folders.forEach(folder => {
+                    const isChecked = data.active_folder_ids.includes(folder.id) ? 'checked' : '';
+                    html += `
+                        <li class="px-2 py-1">
+                            <label class="dropdown-item d-flex justify-content-between align-items-center rounded ${isChecked ? 'bg-primary text-white' : ''}" style="cursor:pointer;" onclick="event.stopPropagation(); syncBookmark(${qId}, ${folder.id}, this.querySelector('input').checked)">
+                                <span class="fw-bold">${folder.name}</span>
+                                <input class="form-check-input ms-2" type="checkbox" value="${folder.id}" ${isChecked} onchange="syncBookmark(${qId}, ${folder.id}, this.checked)">
+                            </label>
+                        </li>
+                    `;
+                });
+            } else {
+                html += `<li><span class="dropdown-item text-muted small">폴더가 없습니다.</span></li>`;
+            }
+            
+            html += `
+                <li><hr class="dropdown-divider"></li>
+                <li class="px-2">
+                    <button type="button" class="btn btn-outline-secondary w-100 fw-bold" onclick="openCreateFolderModal(${qId})" style="border-radius: 0.5rem;">
+                        + 북마크 폴더 추가하기
+                    </button>
+                </li>
+            `;
+            listEl.innerHTML = html;
+
+            // Update main icon color
+            const iconEl = document.getElementById(`bookmark-icon-${qId}`);
+            if (data.active_folder_ids.length > 0) {
+                iconEl.classList.add('active');
+                iconEl.style.color = '#f1c40f'; // active color
+            } else {
+                iconEl.classList.remove('active');
+                iconEl.style.color = '#ccc'; // default
+            }
+        })
+        .catch(err => {
+            listEl.innerHTML = `<li><span class="dropdown-item text-danger">오류 발생</span></li>`;
+        });
+    }
+
+    function syncBookmark(qId, folderId, isChecked) {
+        const action = isChecked ? 'add' : 'remove';
+        
+        fetch("{% url 'quiz:toggle_bookmark' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ question_id: qId, folder_id: folderId, action: action })
+        })
+        .then(response => response.json())
+        .then(data => {
+            // UI refresh to show checked state immediately
+            fetchFolders(qId);
+        });
+    }
+
+    let folderModal = null;
+    function openCreateFolderModal(qId) {
+        document.getElementById('new-folder-name').value = '';
+        if(!folderModal) {
+            folderModal = new bootstrap.Modal(document.getElementById('createFolderModal'));
+        }
+        folderModal.show();
+    }
+
+    function createFolder() {
+        const nameInput = document.getElementById('new-folder-name');
+        const name = nameInput.value.trim();
+        if(!name) { alert('이름을 입력해주세요.'); return; }
+
+        fetch("{% url 'quiz:create_bookmark_folder' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ name: name })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.status === 'success') {
+                folderModal.hide();
+                if(currentBookmarkQId) {
+                    fetchFolders(currentBookmarkQId); // refresh dropdown
+                }
+            } else {
+                alert(data.message);
+            }
+        });
+    }
+
+    // 단축키 설정
     document.addEventListener('keydown', function(event) {
-        if (['1', '2', '3', '4'].includes(event.key)) {
+        // 인풋창에 포커스 있을 때는 단축키 무시
+        if (event.target.tagName.toLowerCase() === 'input' && event.target.type === 'text') return;
+
+        if (['1', '2', '3', '4', '5'].includes(event.key)) {
             const currentCard = cards[currentIdx];
-            const inputs = currentCard.querySelectorAll('input');
+            const inputs = currentCard.querySelectorAll('input[type="radio"]');
             const index = parseInt(event.key) - 1;
             if (inputs[index]) {
                 inputs[index].checked = true;
                 currentCard.querySelectorAll('.option-label').forEach(l => l.style.backgroundColor = '');
             }
         }
-
         if (event.key === 'Enter') {
             event.preventDefault();
-            checkAnswer(); // 토글 함수 호출
+            checkAnswer();
         }
-
-        if (event.key === '+' || event.key === '=' || event.key === 'ArrowRight') {
-            nextQuestion();
-        }
-
-        if (event.key === '-' || event.key === 'ArrowLeft') {
-            prevQuestion();
-        }
+        if (event.key === 'ArrowRight') nextQuestion();
+        if (event.key === 'ArrowLeft') prevQuestion();
     });
+
+    // --- 캔버스 필기 로직 ---
+    const canvasData = {};
+
+    function initCanvas(idx) {
+        if(canvasData[idx]) return;
+
+        const img = document.getElementById(`img-${idx}`);
+        const canvas = document.getElementById(`canvas-${idx}`);
+        
+        if(!img || !canvas) return;
+
+        // 원본 비율에 맞춰 내부 캔버스 사이즈 설정
+        canvas.width = img.width || img.naturalWidth || 800;
+        canvas.height = img.height || img.naturalHeight || 600;
+        
+        const ctx = canvas.getContext('2d');
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        canvasData[idx] = {
+            canvas, ctx,
+            tool: 'pen',
+            color: 'black',
+            strokes: [],
+            currentStroke: null,
+            isDrawing: false
+        };
+
+        const getPos = (e) => {
+            const rect = canvas.getBoundingClientRect();
+            let clientX, clientY;
+            if(e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            return {
+                x: (clientX - rect.left) * (canvas.width / rect.width),
+                y: (clientY - rect.top) * (canvas.height / rect.height)
+            };
+        };
+
+        const startDraw = (e) => {
+            if (e.touches && e.touches.length > 1) return; // 줌/스크롤 시 필기 방지
+            e.preventDefault();
+            const pos = getPos(e);
+            canvasData[idx].isDrawing = true;
+            canvasData[idx].currentStroke = {
+                tool: canvasData[idx].tool,
+                color: canvasData[idx].color,
+                points: [pos]
+            };
+            if(canvasData[idx].tool !== 'eraser') {
+                canvasData[idx].strokes.push(canvasData[idx].currentStroke);
+            }
+        };
+
+        const draw = (e) => {
+            if (!canvasData[idx].isDrawing) return;
+            e.preventDefault();
+            const pos = getPos(e);
+            
+            if (canvasData[idx].tool === 'eraser') {
+                eraseStrokes(idx, pos);
+            } else {
+                canvasData[idx].currentStroke.points.push(pos);
+            }
+            redraw(idx);
+        };
+
+        const endDraw = (e) => {
+            canvasData[idx].isDrawing = false;
+            canvasData[idx].currentStroke = null;
+        };
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', endDraw);
+        canvas.addEventListener('mouseout', endDraw);
+
+        canvas.addEventListener('touchstart', startDraw, {passive: false});
+        canvas.addEventListener('touchmove', draw, {passive: false});
+        canvas.addEventListener('touchend', endDraw);
+    }
+
+    function setTool(idx, tool, color) {
+        if(!canvasData[idx]) return;
+        canvasData[idx].tool = tool;
+        if(color) canvasData[idx].color = color;
+    }
+
+    function clearCanvas(idx) {
+        if(!canvasData[idx]) return;
+        canvasData[idx].strokes = [];
+        redraw(idx);
+    }
+
+    function eraseStrokes(idx, pos) {
+        const data = canvasData[idx];
+        const ERASE_RADIUS = 20;
+        
+        data.strokes = data.strokes.filter(stroke => {
+            for(let p of stroke.points) {
+                const dx = p.x - pos.x;
+                const dy = p.y - pos.y;
+                if(Math.sqrt(dx*dx + dy*dy) < ERASE_RADIUS) {
+                    return false; // 이 획 삭제
+                }
+            }
+            return true;
+        });
+    }
+
+    function redraw(idx) {
+        const data = canvasData[idx];
+        data.ctx.clearRect(0, 0, data.canvas.width, data.canvas.height);
+        
+        for (let stroke of data.strokes) {
+            if (stroke.points.length === 0) continue;
+            
+            data.ctx.beginPath();
+            if (stroke.tool === 'highlighter') {
+                data.ctx.lineWidth = 15;
+                data.ctx.globalAlpha = 0.4;
+                data.ctx.strokeStyle = stroke.color;
+            } else {
+                data.ctx.lineWidth = 2;
+                data.ctx.globalAlpha = 1.0;
+                data.ctx.strokeStyle = stroke.color;
+            }
+            
+            data.ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+            for (let i = 1; i < stroke.points.length; i++) {
+                data.ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+            }
+            data.ctx.stroke();
+        }
+        data.ctx.globalAlpha = 1.0;
+    }
+
+    // 초기 활성화된 첫번째 문제의 캔버스 렌더링 시도 (이미지 로드 완료 전일수도 있으므로 timeout)
+    setTimeout(() => {
+        if(document.getElementById(`img-0`)) initCanvas(0);
+    }, 500);
 
     showQuestion(0);
 </script>

@@ -4,7 +4,7 @@
 <div class="container mt-5" style="max-width: 800px; padding-bottom: 100px;">
     
     <div class="text-center mb-5">
-        <h2 class="fw-bold text-primary">🧠 스마트 SRS 복습</h2>
+        <h2 class="fw-bold text-primary">스마트 SRS 복습</h2>
         <p class="text-muted">망각 곡선 이론에 따라 오늘 복습해야 할 단어들입니다.</p>
     </div>
 
@@ -44,9 +44,6 @@
                     <button type="submit" name="exam_type" value="obj" class="btn btn-primary fw-bold px-4" id="btn-start-obj" disabled>
                         📝 객관식 복습
                     </button>
-                    <button type="submit" name="exam_type" value="sub" class="btn btn-success fw-bold px-4" id="btn-start-sub" disabled>
-                        ✍️ 주관식 복습
-                    </button>
                 </div>
             </div>
         </div>
@@ -55,24 +52,41 @@
 
 <script>
     // item-checkbox 클래스를 가진 요소를 찾습니다 (recursive_smart_review.html에 이 클래스가 있어야 함)
-    const checkboxes = document.querySelectorAll('.item-checkbox');
     const countSpan = document.getElementById('sel-count');
     const btnObj = document.getElementById('btn-start-obj');
-    const btnSub = document.getElementById('btn-start-sub');
 
-    checkboxes.forEach(cb => {
-        cb.addEventListener('change', () => {
-            const count = document.querySelectorAll('.item-checkbox:checked').length;
-            countSpan.innerText = count;
-            
-            if (count > 0) {
-                btnObj.disabled = false;
-                btnSub.disabled = false;
-            } else {
-                btnObj.disabled = true;
-                btnSub.disabled = true;
+    function updateSelCount() {
+        const count = document.querySelectorAll('.item-checkbox:checked').length;
+        countSpan.innerText = count;
+        
+        if (count > 0) {
+            btnObj.disabled = false;
+        } else {
+            btnObj.disabled = true;
+        }
+    }
+
+    document.addEventListener('change', function(e) {
+        if (e.target && e.target.classList.contains('item-checkbox')) {
+            updateSelCount();
+        }
+        
+        // 폴더 체크 시 하위 체크박스 모두 선택/해제
+        if (e.target && e.target.classList.contains('folder-check')) {
+            const isChecked = e.target.checked;
+            const parentLi = e.target.closest('li');
+            if (parentLi) {
+                const childCheckboxes = parentLi.querySelectorAll('input[type="checkbox"]');
+                childCheckboxes.forEach(cb => {
+                    if (cb !== e.target && cb.checked !== isChecked) {
+                        cb.checked = isChecked;
+                        if (cb.classList.contains('item-checkbox')) {
+                            updateSelCount();
+                        }
+                    }
+                });
             }
-        });
+        }
     });
 </script>
 {% endblock %}

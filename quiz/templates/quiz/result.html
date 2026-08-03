@@ -1,90 +1,153 @@
 {% extends "quiz/base.html" %}
 
 {% block content %}
-<div class="container mt-5" style="max-width: 800px;">
+<div class="container mt-5 mb-5" style="max-width: 900px;">
     
-    <div class="card shadow-sm border-0 text-center py-5">
+    <!-- 요약 헤더 -->
+    <div class="card shadow border-0 text-center py-5 mb-4" style="background-color: #f8f9fa;">
         <div class="card-body">
-            <h1 class="display-1 mb-3">
+            <h1 class="display-3 mb-3">
                 {% if score == total %}🏆{% elif score > total|add:"-3" %}👏{% else %}📝{% endif %}
             </h1>
-            <h2 class="fw-bold mb-3">시험 결과</h2>
-            <h3 class="display-4 fw-bold text-primary mb-4">
+            <h2 class="fw-bold mb-2">시험 결과</h2>
+            <h3 class="display-4 fw-bold text-primary mb-3">
                 {{ score }} / {{ total }}
             </h3>
             
-            <p class="fs-5 text-muted mb-5">
+            <p class="fs-5 text-muted mb-4">
                 {% if score == total %}
-                    🎉 완벽합니다! 모든 단어를 마스터하셨네요!
-                {% elif score >= total|add:"-2" %}
-                    💪 아깝습니다! 조금만 더 하면 만점이에요.
+                    완벽합니다! 모든 문제를 맞추셨네요!
                 {% else %}
-                    🔥 괜찮습니다. 오답을 확인하고 다시 복습해봐요!
+                    틀린 문제는 아래에서 바로 복습할 수 있습니다.
                 {% endif %}
             </p>
 
             <div class="d-flex justify-content-center gap-2">
-                <a href="{% url 'quiz:learning_home' %}" class="btn btn-outline-primary btn-lg fw-bold">
-                    📂 다른 문제 풀기
+                <a href="{% url 'quiz:learning_home' %}" class="btn btn-primary fw-bold px-4 rounded-pill">
+                    다른 문제 풀기
                 </a>
-                
-                <a href="{% url 'quiz:index' %}" class="btn btn-secondary btn-lg fw-bold">
-                    🏠 메인으로
+                <a href="{% url 'quiz:index' %}" class="btn btn-outline-secondary fw-bold px-4 rounded-pill">
+                    메인으로
                 </a>
             </div>
         </div>
     </div>
 
-    <div class="card shadow-sm border-0 mt-4">
-        <div class="card-header bg-white border-bottom py-3">
-            <h5 class="fw-bold mb-0">📋 상세 풀이 내역</h5>
+
+
+    <div class="mb-4 d-flex justify-content-between align-items-end border-bottom pb-2">
+        <h4 class="text-danger fw-bold mb-0">
+            ❌ 틀린 문제 보기 화면 <span class="fs-5 text-muted ms-2">(총 {{ total }}문제 중 {{ score }}개 맞음)</span>
+        </h4>
+    </div>
+
+    <div class="text-primary fw-bold mb-4">틀린 문제의 내용은 아래와 같습니다. 다시 한번 복습해 보세요.</div>
+
+    {% for item in result_details %}
+    {% if not item.is_correct %}
+    <div class="card shadow-sm border-danger mb-5" style="border-width: 2px;">
+        <div class="card-header bg-danger bg-opacity-10 text-danger fw-bold py-3 d-flex justify-content-between align-items-center">
+            <span>문제 (오답)</span>
         </div>
-        <div class="table-responsive">
-            <table class="table table-hover align-middle text-center mb-0">
-                <thead class="table-light">
-                    <tr>
-                        <th style="width: 10%;">결과</th>
-                        <th class="text-start" style="width: 30%;">단어</th>
-                        <th class="text-start" style="width: 30%;">정답 (뜻)</th>
-                        <th class="text-start" style="width: 30%;">내 답안</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in result_details %}
-                    <tr class="{% if not item.is_correct %}table-danger bg-opacity-10{% endif %}">
-                        <td>
-                            {% if item.is_correct %}
-                                <span class="badge bg-success rounded-pill">정답</span>
-                            {% else %}
-                                <span class="badge bg-danger rounded-pill">오답</span>
-                            {% endif %}
-                        </td>
-                        <td class="text-start fw-bold">{{ item.question.question_text }}</td>
-                        <td class="text-start text-primary">{{ item.question.answer_text }}</td>
-                        <td class="text-start">
-                            {% if item.is_correct %}
-                                <span class="text-success">
-                                    {% if item.user_ans == 1 %}{{ item.question.option1 }}
-                                    {% elif item.user_ans == 2 %}{{ item.question.option2 }}
-                                    {% elif item.user_ans == 3 %}{{ item.question.option3 }}
-                                    {% elif item.user_ans == 4 %}{{ item.question.option4 }}
-                                    {% endif %}
-                                </span>
-                            {% else %}
-                                <span class="text-danger text-decoration-line-through">
-                                    {% if item.user_ans == 1 %}{{ item.question.option1 }}
-                                    {% elif item.user_ans == 2 %}{{ item.question.option2 }}
-                                    {% elif item.user_ans == 3 %}{{ item.question.option3 }}
-                                    {% elif item.user_ans == 4 %}{{ item.question.option4 }}
-                                    {% endif %}
-                                </span>
-                            {% endif %}
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        <div class="card-body p-4 p-md-5">
+            
+            {% if item.question.question_text %}
+                <h5 class="fw-bold mb-4" style="line-height: 1.6;">{{ item.question.question_text }}</h5>
+            {% endif %}
+
+            {% if item.question.image %}
+                <div class="mb-4">
+                    <img src="{{ item.question.image.url }}" class="img-fluid border rounded shadow-sm" alt="문제 이미지" style="max-height: 600px;">
+                </div>
+            {% endif %}
+
+            <div class="mt-4 p-4 rounded bg-light border">
+                <div class="mb-2">
+                    <span class="text-muted fw-bold me-2">입력한 답 :</span>
+                    {% if item.user_ans == 0 %}
+                        <span class="text-danger fw-bold">[풀지 않은 문제입니다. 잘 확인 하세요.]</span>
+                    {% else %}
+                        <span class="text-danger fw-bold text-decoration-line-through">
+                            {{ item.user_ans }}번
+                        </span>
+                    {% endif %}
+                </div>
+                <div>
+                    <span class="text-muted fw-bold me-2">정답 :</span>
+                    <span class="text-success fw-bold">{{ item.question.answer }}번</span>
+                </div>
+            </div>
+
+            <!-- 해설 영역 -->
+            <div class="mt-4">
+                <h6 class="text-primary fw-bold">&lt;문제 해설&gt;</h6>
+                <div class="text-muted" style="white-space: pre-line; line-height: 1.6;">
+                    {{ item.question.explanation|default:"등록된 해설이 없습니다." }}
+                </div>
+                {% if item.question.explanation_image %}
+                    <div class="mt-3">
+                        <img src="{{ item.question.explanation_image.url }}" class="img-fluid rounded border" alt="해설 이미지">
+                    </div>
+                {% endif %}
+            </div>
+
         </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+
+    <!-- 정답 목록 (맞은 문제) -->
+    <div class="mt-5 border-top pt-4">
+        <h4 class="text-success fw-bold mb-4">✅ 맞은 문제 보기 화면 <span class="fs-5 text-muted ms-2">(총 {{ total }}문제 중 {{ score }}개 맞음)</span></h4>
+        
+        {% for item in result_details %}
+        {% if item.is_correct %}
+        <div class="card shadow-sm border-success mb-5" style="border-width: 2px;">
+            <div class="card-header bg-success bg-opacity-10 text-success fw-bold py-3 d-flex justify-content-between align-items-center">
+                <span>문제 (정답)</span>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                
+                {% if item.question.question_text %}
+                    <h5 class="fw-bold mb-4" style="line-height: 1.6;">{{ item.question.question_text }}</h5>
+                {% endif %}
+
+                {% if item.question.image %}
+                    <div class="mb-4 text-center">
+                        <img src="{{ item.question.image.url }}" class="img-fluid border rounded shadow-sm" alt="문제 이미지" style="max-height: 600px;">
+                    </div>
+                {% endif %}
+
+                <div class="mt-4 p-4 rounded bg-light border">
+                    <div class="mb-2">
+                        <span class="text-muted fw-bold me-2">입력한 답 :</span>
+                        <span class="text-success fw-bold">
+                            {{ item.user_ans }}번
+                        </span>
+                    </div>
+                    <div>
+                        <span class="text-muted fw-bold me-2">정답 :</span>
+                        <span class="text-success fw-bold">{{ item.question.answer }}번</span>
+                    </div>
+                </div>
+
+                <!-- 해설 영역 -->
+                <div class="mt-4">
+                    <h6 class="text-primary fw-bold">&lt;문제 해설&gt;</h6>
+                    <div class="text-muted" style="white-space: pre-line; line-height: 1.6;">
+                        {{ item.question.explanation|default:"등록된 해설이 없습니다." }}
+                    </div>
+                    {% if item.question.explanation_image %}
+                        <div class="mt-3 text-center">
+                            <img src="{{ item.question.explanation_image.url }}" class="img-fluid rounded border" alt="해설 이미지">
+                        </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
     </div>
 
 </div>

@@ -29,20 +29,48 @@ class Wordbook(models.Model):
 class Question(models.Model):
     wordbook = models.ForeignKey(Wordbook, on_delete=models.CASCADE, related_name='questions')
     
-    question_text = models.CharField(max_length=200)  # 단어
-    answer_text = models.CharField(max_length=200)    # 뜻 (정답 텍스트)
+    # [NEW] 이미지 문제 지원
+    image = models.ImageField(upload_to='questions/', blank=True, null=True)
+    explanation_image = models.ImageField(upload_to='explanations/', blank=True, null=True)
+    
+    question_text = models.CharField(max_length=200, blank=True)  # 단어/질문 (이미지가 있으면 비워도 됨)
+    answer_text = models.CharField(max_length=200, blank=True)    # 뜻 (정답 텍스트)
     additional_info = models.TextField(blank=True)    # 추가 정보 (품사 등)
     
-    option1 = models.CharField(max_length=200)
-    option2 = models.CharField(max_length=200)
-    option3 = models.CharField(max_length=200)
-    option4 = models.CharField(max_length=200)
+    option1 = models.CharField(max_length=200, blank=True)
+    option2 = models.CharField(max_length=200, blank=True)
+    option3 = models.CharField(max_length=200, blank=True)
+    option4 = models.CharField(max_length=200, blank=True)
+    option5 = models.CharField(max_length=200, blank=True) # [NEW] 5지선다 지원
     
-    answer = models.IntegerField()  # 정답 번호 (1~4)
+    answer = models.IntegerField(default=1)  # 정답 번호 (1~5)
     explanation = models.TextField(blank=True) # 해설
 
     def __str__(self):
-        return self.question_text
+        return self.question_text if self.question_text else f"이미지 문제 {self.id}"
+
+# [NEW] BookmarkFolder 모델
+class BookmarkFolder(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='bookmark_folders')
+    name = models.CharField(max_length=50)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.user.username} - {self.name}"
+
+# [NEW] Bookmark 모델 (문제 분류/저장용)
+class Bookmark(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='bookmarks')
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name='bookmarked_by')
+    folder = models.ForeignKey(BookmarkFolder, on_delete=models.CASCADE, related_name='bookmarks', null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('user', 'question', 'folder')
+
+    def __str__(self):
+        return f"{self.user.username} - {self.folder.name if self.folder else 'None'} - {self.question.id}"
 
 # 4. 학습 기록 (StudyLog) - 유저별 정답/오답 기록
 class StudyLog(models.Model):
@@ -61,6 +89,7 @@ class StudyLog(models.Model):
 # 5. 시험 결과 (ExamResult) - 총점 기록
 class ExamResult(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
+    title = models.CharField(max_length=200, default="시험 기록")
     score = models.IntegerField()
     total = models.IntegerField()
     date = models.DateTimeField(auto_now_add=True)

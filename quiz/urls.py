@@ -22,6 +22,7 @@ urlpatterns = [
 
     # 4. 기록 보기 (History)
     path('history/', views.history_home, name='history_home'),
+    path('history/delete/', views.delete_exams, name='delete_exams'),
 
     # 기록 상세 보기 (날짜 클릭 시 이동)
     path('history/<int:exam_id>/', views.history_detail, name='history_detail'),
@@ -38,18 +39,17 @@ urlpatterns = [
     # [NEW] 실시간 오답 개수 계산 API
     path('api/review_counts/', views.get_review_counts, name='get_review_counts'),
 
-# [수정] 주관식 관련 URL (순서 중요! multi가 위에 있어야 함)
-    path('exam/subjective/multi/', views.exam_subjective, name='exam_subjective_multi'), # 다중 선택용
-    path('exam/subjective/<str:mode>/<int:id>/', views.exam_subjective, name='exam_subjective'), # 단일 선택용
-    
-    path('exam/subjective/check/', views.subjective_check, name='subjective_check'),
-    path('exam/subjective/save/', views.subjective_save, name='subjective_save'),
+    # [NEW] 이미지 벌크 업로드 (문제지 생성) API
+    path('category/<int:category_id>/bulk_upload/', views.bulk_upload_questions, name='bulk_upload_questions'),
 
-    # [NEW] 스마트 복습 & 오답 노트 주관식 URL
-    path('exam/subjective/wrong/', views.exam_subjective_wrong, name='exam_subjective_wrong'),
-    path('exam/subjective/smart/', views.exam_subjective_smart, name='exam_subjective_smart'),
+    # [NEW] 엑셀 파싱 API
+    path('api/parse_excel/', views.parse_excel_api, name='parse_excel_api'),
 
-    
+    # [NEW] 북마크 (AJAX & View)
+    path('bookmarks/', views.bookmark_home, name='bookmark_home'),
+    path('bookmark/toggle/', views.toggle_bookmark, name='toggle_bookmark'),
+    path('bookmark/folders/', views.get_bookmark_folders, name='get_bookmark_folders'),
+    path('bookmark/folder/create/', views.create_bookmark_folder, name='create_bookmark_folder'),
 
     # --- 기존 기능들 (생성, 삭제, 일반 시험 등) ---
     path('category/new/', views.create_category, name='create_category'),
@@ -58,12 +58,14 @@ urlpatterns = [
     
     path('category/<int:category_id>/create_wordbook/', views.create_wordbook, name='create_wordbook'),
     path('wordbook/<int:wordbook_id>/', views.wordbook_detail, name='wordbook_detail'),
+    path('wordbook/<int:wordbook_id>/edit/', views.edit_wordbook, name='edit_wordbook'),
     path('wordbook/delete_bulk/', views.delete_wordbooks, name='delete_wordbooks'),
     path('wordbook/<int:wordbook_id>/delete/', views.delete_wordbook, name='delete_wordbook'), # 개별 삭제 경로도 살려둠
 
     path('exam/wordbook/<int:wordbook_id>/', views.exam_wordbook, name='exam_wordbook'),
     path('exam/multi/', views.exam_multi, name='exam_multi'),
     path('exam/category/<int:category_id>/', views.exam_by_category, name='exam_by_category'),
+    path('exam/bookmark/<int:folder_id>/', views.exam_bookmark_folder, name='exam_bookmark_folder'),
     
     path('result/', views.result, name='result'),
 ]

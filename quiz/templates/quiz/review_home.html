@@ -56,9 +56,6 @@
             <button type="submit" name="exam_type" value="obj" class="btn btn-danger flex-grow-1 btn-lg shadow rounded-pill fw-bold">
                 📝 객관식 풀기
             </button>
-            <button type="submit" name="exam_type" value="sub" class="btn btn-success flex-grow-1 btn-lg shadow rounded-pill fw-bold">
-                ✍️ 주관식 풀기
-            </button>
         </div>
 
     </form>
@@ -105,6 +102,25 @@
 
     // 페이지 로드 시 한 번 실행 (기본값 적용)
     document.addEventListener('DOMContentLoaded', updateCounts);
+
+    // 폴더 체크 시 하위 체크박스 모두 선택/해제
+    document.addEventListener('change', function(e) {
+        if (e.target && e.target.classList.contains('folder-check')) {
+            const isChecked = e.target.checked;
+            const parentLi = e.target.closest('li');
+            if (parentLi) {
+                const childCheckboxes = parentLi.querySelectorAll('input[type="checkbox"]');
+                childCheckboxes.forEach(cb => {
+                    if (cb !== e.target && cb.checked !== isChecked) {
+                        cb.checked = isChecked;
+                        // 만약 cb에도 change 이벤트 연동이 필요하다면 아래 주석 해제
+                        // const evt = new Event('change');
+                        // cb.dispatchEvent(evt);
+                    }
+                });
+            }
+        }
+    });
 
 </script>
 {% endblock %}
